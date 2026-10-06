@@ -1,1954 +1,382 @@
 <!doctype html>
 <html lang="de">
-
 <head>
-
 <meta charset="utf-8">
-
-<meta name="viewport"
-      content="width=device-width,initial-scale=1">
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pflege Trainer</title>
-
 <style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}header{background:#123b63;color:white;padding:22px;text-align:center}main{max-width:1000px;margin:auto;padding:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card,button{border:0;border-radius:14px;padding:18px;background:white;box-shadow:0 3px 12px #0001;cursor:pointer}.card{text-align:center;font-size:20px;font-weight:bold}.card small{display:block;font-size:13px;font-weight:normal;margin-top:8px;color:#667085}.hidden{display:none}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}button{background:#1769aa;color:white;font-weight:bold;padding:12px 16px}button.secondary{background:#64748b}button.correct{background:#16803c}button.wrong{background:#b42318}.panel{background:white;border-radius:16px;padding:20px;margin:15px 0;box-shadow:0 3px 12px #0001}.option{display:block;width:100%;text-align:left;background:#eef4fa;color:#172033;margin:8px 0}.option:hover{background:#dbeafe}.muted{color:#667085}.tag{display:inline-block;border-radius:20px;padding:5px 10px;background:#e8eef7;margin:3px;font-size:12px}.flash{font-size:24px;text-align:center;min-height:150px;display:flex;align-items:center;justify-content:center}.result{font-size:18px;font-weight:bold}
 
-*{
-  box-sizing:border-box;
-}
-
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f4f7fb;
-  color:#172033;
-}
-
-header{
-  background:#123b63;
-  color:white;
-  padding:22px;
-  text-align:center;
-}
-
-header h1{
-  margin:0 0 8px;
-}
-
-main{
-  max-width:1000px;
-  margin:auto;
-  padding:18px;
-}
-
-.grid{
-  display:grid;
-  grid-template-columns:
-  repeat(auto-fit,minmax(220px,1fr));
-  gap:14px;
-}
-
-.card,
-button{
-  border:0;
-  border-radius:14px;
-  padding:18px;
-  background:white;
-  box-shadow:0 3px 12px #0001;
-  cursor:pointer;
-}
-
-.card{
-  text-align:center;
-  font-size:20px;
-  font-weight:bold;
-}
-
-.card small{
-  display:block;
-  font-size:13px;
-  font-weight:normal;
-  margin-top:8px;
-  color:#667085;
-}
-
-.hidden{
-  display:none;
-}
-
-.toolbar{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin:14px 0;
-}
-
-button{
-  background:#1769aa;
-  color:white;
-  font-weight:bold;
-  padding:12px 16px;
-}
-
-button.secondary{
-  background:#64748b;
-}
-
-.panel{
-  background:white;
-  border-radius:16px;
-  padding:20px;
-  margin:15px 0;
-  box-shadow:0 3px 12px #0001;
-}
-
-.option{
-  display:block;
-  width:100%;
-  text-align:left;
-  background:#eef4fa;
-  color:#172033;
-  margin:8px 0;
-}
-
-.option:hover{
-  background:#dbeafe;
-}
-
-.muted{
-  color:#667085;
-}
-
-.tag{
-  display:inline-block;
-  border-radius:20px;
-  padding:5px 10px;
-  background:#e8eef7;
-  margin:3px;
-  font-size:12px;
-}
-
-.flash{
-  font-size:24px;
-  text-align:center;
-  min-height:150px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-
-.result{
-  font-size:18px;
-  font-weight:bold;
-}
-
-.learning-card{
-  border-bottom:1px solid #e5e7eb;
-  padding-bottom:18px;
-  margin-bottom:18px;
-}
-
-.learning-card:last-child{
-  border-bottom:0;
-}
-
-.german{
-  font-size:17px;
-  line-height:1.6;
-}
-
-.persian{
-  direction:rtl;
-  text-align:right;
-  font-size:16px;
-  line-height:1.9;
-}
-
-.info{
-  background:#eff6ff;
-  border-left:5px solid #2563eb;
-  padding:14px;
-  border-radius:10px;
-  margin:15px 0;
-}
-
-.warning{
-  background:#fff7ed;
-  border-left:5px solid #f97316;
-  padding:14px;
-  border-radius:10px;
-  margin:15px 0;
-}
-
-.success{
-  background:#ecfdf3;
-  border-left:5px solid #16a34a;
-  padding:14px;
-  border-radius:10px;
-  margin:15px 0;
-}
-
-.flow{
-  background:#eef6ff;
-  border-radius:12px;
-  padding:15px;
-  margin:10px 0;
-  font-weight:bold;
-  line-height:1.8;
-}
-
+/* === Pflege Trainer 2026 Update === */
+.quiz-mode{max-width:600px;margin:0 auto;padding:8px 12px 20px}.quiz-mode .quiz-top{font-size:13px;color:#667085;margin-bottom:10px}.quiz-mode h3{font-size:20px;line-height:1.35;margin:8px 0 14px}.quiz-mode .option{padding:12px 14px;margin:7px 0;font-size:16px;border-radius:11px}.quiz-mode .quiz-button{width:100%;margin-top:10px}.audio-button{background:#64748b!important;padding:8px 12px!important;font-size:14px!important;border-radius:9px!important}.audio-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}.audio-row button{padding:8px 12px;font-size:14px}.error-count{font-size:12px;color:#b42318;margin-top:6px}.home-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}@media(max-width:600px){body{background:#f4f7fb}body.quiz-active header{display:none}body.quiz-active main{padding:4px 8px 15px}body.quiz-active .panel{margin:0;padding:10px 8px 15px;border-radius:12px;box-shadow:none}body.quiz-active #menu>button.secondary,body.quiz-active #topicTitle,body.quiz-active #menu>.toolbar{display:none}body.quiz-active .quiz-mode h3{font-size:19px;margin-top:6px}body.quiz-active .quiz-mode .option{padding:11px 12px;margin:6px 0}body.quiz-active .audio-row{margin-bottom:8px}}
 </style>
-
 </head>
-
-
 <body>
-
-
-<header>
-
-<h1>🩺 Pflege Trainer</h1>
-
-<div>
-Ausbildung Pflegefachmann · Deutsch + فارسی
-</div>
-
-</header>
-
-
+<header><h1>🩺 Pflege Trainer</h1><div>Ausbildung Pflegefachmann · Deutsch + فارسی</div></header>
 <main>
-
-
-<!-- =========================
-     STARTSEITE
-========================= -->
-
-<section id="home">
-
-<h2>Wähle ein Thema</h2>
-
-<div id="topics"
-     class="grid">
-</div>
-
-</section>
-
-
-
-<!-- =========================
-     THEMENBEREICH
-========================= -->
-
-<section id="menu"
-         class="hidden">
-
-<button class="secondary"
-        onclick="goHome()">
-
-← Startseite
-
-</button>
-
-
-<h2 id="topicTitle"></h2>
-
-
-<div class="toolbar">
-
-<button onclick="learn()">
-📖 Lernen
-</button>
-
-<button onclick="flashcards()">
-📚 Lernkarten
-</button>
-
-<button onclick="quiz(false)">
-🧠 Üben
-</button>
-
-<button onclick="quiz(true)">
-🎯 Prüfung
-</button>
-
-</div>
-
-
-<div id="content"></div>
-
-</section>
-
-
+<section id="home"><h2>Wähle ein Thema</h2><div id="topics" class="grid"></div></section>
+<section id="menu" class="hidden"><button class="secondary" onclick="goHome()">← Startseite</button><h2 id="topicTitle"></h2><div class="toolbar"><button onclick="learn()">📖 Lernen</button><button onclick="flashcards()">📚 Lernkarten</button><button onclick="quiz(false)">🧠 Üben</button><button onclick="quiz(true)">🎯 Prüfung</button></div><div id="content"></div></section>
 </main>
-
-
-
 <script>
-
-
-/* =========================================================
-   THEMEN
-========================================================= */
-
 const topics={
-
-
-/* =========================================================
-   PULS
-========================================================= */
-
-puls:{
-
-title:'💓 Puls',
-
-cards:[
-
-[
-'Was beurteilt man beim Puls?',
-'Frequenz, Rhythmus und Qualität.',
-'فرکانس، ریتم و کیفیت نبض.'
-],
-
-[
-'Wo misst man den Puls häufig?',
-'An der A. radialis; alternativ z. B. A. carotis oder A. femoralis.',
-'معمولاً روی شریان رادیال در مچ دست.'
-],
-
-[
-'Wie zählt man einen regelmäßigen Puls?',
-'15 Sekunden zählen und mit 4 multiplizieren.',
-'۱۵ ثانیه بشمار و در ۴ ضرب کن.'
-],
-
-[
-'Wie zählt man einen unregelmäßigen Puls?',
-'Eine volle Minute zählen.',
-'در ریتم نامنظم، یک دقیقه کامل بشمار.'
-],
-
-[
-'Was bedeutet Bradykardie?',
-'Beim Erwachsenen meist unter 60 Schläge/min.',
-'معمولاً کمتر از ۶۰ ضربه در دقیقه.'
-],
-
-[
-'Was bedeutet Tachykardie?',
-'Beim Erwachsenen meist über 100 Schläge/min.',
-'معمولاً بیشتر از ۱۰۰ ضربه در دقیقه.'
-],
-
-[
-'Was kann eine Tachykardie auslösen?',
-'Zum Beispiel Belastung, Schmerz, Angst oder Fieber.',
-'فعالیت، درد، ترس یا تب می‌توانند باعث افزایش نبض شوند.'
-],
-
-[
-'Was soll man bei einem auffälligen Puls zusätzlich kontrollieren?',
-'Blutdruck, Atmung, Temperatur und ggf. SpO₂.',
-'در نبض غیرطبیعی باید فشار خون، تنفس، دما و در صورت نیاز SpO₂ را بررسی کرد.'
-],
-
-[
-'Welche Aussage zur Pulsbeurteilung ist richtig?',
-'Frequenz, Rhythmus und Qualität werden beurteilt.',
-'فرکانس، ریتم و کیفیت نبض بررسی می‌شوند.'
-]
-
-],
-
-questions:[
-
-[
-'Welche drei Kriterien gehören zur Pulsbeurteilung?',
-[
-'Frequenz, Rhythmus, Qualität',
-'Nur Blutdruck und Temperatur',
-'Nur die Hautfarbe'
-],
-0
-],
-
-[
-'Bei regelmäßigem Puls zählt man 15 Sekunden. Was macht man danach?',
-[
-'Durch 2 teilen',
-'Mit 4 multiplizieren',
-'Mit 10 dividieren'
-],
-1
-],
-
-[
-'Bei unregelmäßigem Puls misst man wie lange?',
-[
-'5 Sekunden',
-'15 Sekunden',
-'60 Sekunden'
-],
-2
-],
-
-[
-'Welche Frequenz spricht beim Erwachsenen typischerweise für Bradykardie?',
-[
-'Unter 60/min',
-'Über 100/min',
-'Über 180/min'
-],
-0
-]
-
-]
-
-},
-
-
-
-/* =========================================================
-   BLUTDRUCK
-========================================================= */
-
-blutdruck:{
-
-title:'🩸 Blutdruck',
-
-cards:[
-
-[
-'Was bedeutet systolischer Blutdruck?',
-'Druck in den großen Arterien während der Systole bzw. Auswurfphase.',
-'فشار در شریان‌های بزرگ هنگام انقباض و خروج خون از قلب.'
-],
-
-[
-'Was bedeutet diastolischer Blutdruck?',
-'Druck in den großen Arterien während der Diastole bzw. Erschlaffungsphase.',
-'فشار هنگام استراحت قلب.'
-],
-
-[
-'Welche Einheit verwendet man?',
-'mmHg = Millimeter Quecksilbersäule.',
-'واحد میلی‌متر جیوه.'
-],
-
-[
-'Was ist die Windkesselfunktion?',
-'Aorta und große Arterien speichern während der Systole elastische Energie und verhindern einen starken Druckabfall in der Diastole.',
-'آئورت و شریان‌های بزرگ کمک می‌کنند فشار در زمان دیاستول بیش از حد پایین نیاید.'
-],
-
-[
-'Wie misst man den Blutdruck indirekt?',
-'Auskultatorisch, palpatorisch oder oszillatorisch mit Manschette.',
-'با گوشی، لمس نبض یا دستگاه دیجیتال.'
-],
-
-[
-'Was ist bei der Manschette wichtig?',
-'Manschette auf Herzhöhe; passende Größe verwenden.',
-'کاف در ارتفاع قلب و با اندازه مناسب باشد.'
-],
-
-[
-'An welchem Arm sollte man nicht messen?',
-'Nie an einem Arm mit Dialyse-Shunt.',
-'روی دستی که شانت دیالیز دارد نباید فشار خون اندازه‌گیری شود.'
-],
-
-[
-'Was tun bei einem auffälligen Wert nach Aufregung oder Anstrengung?',
-'Patient entspannen lassen und nach einigen Minuten erneut messen.',
-'بیمار را آرام کن و پس از چند دقیقه دوباره اندازه بگیر.'
-],
-
-[
-'Wann sollte man eine Auffälligkeit weitergeben?',
-'Bei unerwarteten Änderungen, stark erhöhten Werten, Symptomen oder mehreren auffälligen Vitalparametern.',
-'در تغییرات غیرمنتظره، فشار خیلی بالا، علائم همراه یا چند علامت حیاتی غیرطبیعی باید گزارش شود.'
-]
-
-],
-
-questions:[
-
-[
-'Welche Aussage zur Blutdruckmanschette ist richtig?',
-[
-'Immer unter Herzhöhe',
-'In Herzhöhe und passende Größe',
-'Nur am Bein verwenden'
-],
-1
-],
-
-[
-'Wo darf man nicht routinemäßig den Blutdruck messen?',
-[
-'Am Arm mit Dialyse-Shunt',
-'Am gesunden Arm',
-'An beiden Armen bei Erstkontrolle'
-],
-0
-],
-
-[
-'Was bedeutet mmHg?',
-[
-'Millimeter Herzfrequenz',
-'Millimeter Quecksilbersäule',
-'Messmethode Herzgeräusch'
-],
-1
-],
-
-[
-'Was ist bei einem auffälligen Wert nach Stress sinnvoll?',
-[
-'Sofort ignorieren',
-'Patient entspannen lassen und nachmessen',
-'Manschette entfernen und nicht dokumentieren'
-],
-1
-]
-
-]
-
-},
-
-
-
-/* =========================================================
-   VITALZEICHEN
-========================================================= */
-
-vital:{
-
-title:'🌡️ Vitalzeichen',
-
-cards:[
-
-[
-'Welche Vitalzeichen sind besonders wichtig?',
-'Puls, Blutdruck, Atmung, Temperatur und je nach Situation Sauerstoffsättigung.',
-'نبض، فشار خون، تنفس، دما و در صورت نیاز اشباع اکسیژن.'
-],
-
-[
-'Was ist bei auffälligen Werten wichtig?',
-'Patientenzustand einschätzen, Messung ggf. kontrollieren, dokumentieren und weiterleiten.',
-'وضعیت بیمار را ارزیابی، در صورت نیاز اندازه‌گیری را تکرار و گزارش کن.'
-]
-
-],
-
-questions:[
-
-[
-'Was ist bei einem auffälligen Vitalwert sinnvoll?',
-[
-'Ignorieren',
-'Patientenzustand prüfen und weiter handeln',
-'Nur den Wert löschen'
-],
-1
-]
-
-]
-
-},
-
-
-
-/* =========================================================
-   HERZ & KREISLAUF
-========================================================= */
-
-herz:{
-
-title:'❤️ Herz & Kreislauf',
-
-cards:[
-
-[
-'Was bedeutet Anatomie?',
-'Anatomie ist die Lehre vom Bau des menschlichen Körpers.',
-'آناتومی یعنی علم ساختمان بدن انسان.'
-],
-
-[
-'Was bedeutet Physiologie?',
-'Physiologie ist die Lehre von den normalen Funktionen des Körpers.',
-'فیزیولوژی یعنی علم عملکرد طبیعی بدن.'
-],
-
-[
-'Wie wird das Herz auf Latein genannt?',
-'Cor. Der griechische Begriff ist Kardia.',
-'نام لاتین قلب Cor و واژه یونانی Kardia است.'
-],
-
-[
-'Wo liegt das Herz?',
-'Das Herz liegt im Mediastinum zwischen den Lungen, hinter dem Sternum und oberhalb des Diaphragmas.',
-'قلب در مدیاستن، بین ریه‌ها، پشت جناغ و بالای دیافراگم قرار دارد.'
-],
-
-[
-'Welche großen Gefäßarten gibt es?',
-'Arterien, Venen und Kapillaren.',
-'شریان‌ها، وریدها و مویرگ‌ها.'
-],
-
-[
-'Wie heißt der rechte Vorhof auf Latein?',
-'Atrium dextrum.',
-'دهلیز راست = Atrium dextrum.'
-],
-
-[
-'Wie heißt der linke Vorhof auf Latein?',
-'Atrium sinistrum.',
-'دهلیز چپ = Atrium sinistrum.'
-],
-
-[
-'Wie heißt die rechte Herzkammer auf Latein?',
-'Ventriculus dexter.',
-'بطن راست = Ventriculus dexter.'
-],
-
-[
-'Wie heißt die linke Herzkammer auf Latein?',
-'Ventriculus sinister.',
-'بطن چپ = Ventriculus sinister.'
-],
-
-[
-'Welche vier Herzklappen gibt es?',
-'Trikuspidalklappe, Pulmonalklappe, Mitralklappe und Aortenklappe.',
-'چهار دریچه قلب: تریکوسپید، ریوی، میترال و آئورت.'
-],
-
-[
-'Wie heißt die Trikuspidalklappe auf Latein?',
-'Valva tricuspidalis.',
-'دریچه سه‌لتی = Valva tricuspidalis.'
-],
-
-[
-'Wie heißt die Mitralklappe auf Latein?',
-'Valva mitralis.',
-'دریچه میترال = Valva mitralis.'
-],
-
-[
-'Wie heißt die Pulmonalklappe auf Latein?',
-'Valva pulmonalis.',
-'دریچه ریوی = Valva pulmonalis.'
-],
-
-[
-'Wie heißt die Aortenklappe auf Latein?',
-'Valva aortae.',
-'دریچه آئورت = Valva aortae.'
-],
-
-[
-'Welche Klappen sind Segelklappen?',
-'Trikuspidalklappe und Mitralklappe.',
-'دریچه تریکوسپید و میترال، دریچه‌های لَتی هستند.'
-],
-
-[
-'Welche Klappen sind Taschenklappen?',
-'Pulmonalklappe und Aortenklappe.',
-'دریچه ریوی و آئورت، دریچه‌های جیبی هستند.'
-],
-
-[
-'Welche Aufgabe haben die Herzklappen?',
-'Sie sorgen dafür, dass das Blut in die richtige Richtung fließt und verhindern einen Rückstrom.',
-'دریچه‌ها باعث می‌شوند خون در جهت درست حرکت کند و به عقب برنگردد.'
-],
-
-[
-'Welche Schichten hat die Herzwand?',
-'Endokard, Myokard und Epikard.',
-'لایه‌های دیواره قلب: اندوکارد، میوکارد و اپیکارد.'
-],
-
-[
-'Was ist das Endokard?',
-'Die innere Auskleidung des Herzens.',
-'لایه داخلی قلب.'
-],
-
-[
-'Was ist das Myokard?',
-'Die Muskelschicht des Herzens.',
-'لایه عضلانی قلب.'
-],
-
-[
-'Was ist das Epikard?',
-'Die äußere Schicht der Herzwand.',
-'لایه خارجی دیواره قلب.'
-],
-
-[
-'Was ist das Perikard?',
-'Der Herzbeutel, der das Herz umgibt.',
-'پریکارد یا کیسه قلب که قلب را دربر می‌گیرد.'
-],
-
-[
-'Was ist der Körperkreislauf?',
-'Linke Herzhälfte → Körper → rechte Herzhälfte.',
-'گردش بزرگ: قلب چپ → بدن → قلب راست.'
-],
-
-[
-'Was ist der Lungenkreislauf?',
-'Rechte Herzhälfte → Lunge → linke Herzhälfte.',
-'گردش کوچک: قلب راست → ریه → قلب چپ.'
-],
-
-[
-'Was ist die Systole?',
-'Die Systole ist die Anspannungs- und Auswurfphase der Herzkammern.',
-'سیستول مرحله انقباض و پمپاژ خون از بطن‌هاست.'
-],
-
-[
-'Was ist die Diastole?',
-'Die Diastole ist die Entspannungs- und Füllungsphase der Herzkammern.',
-'دیاستول مرحله استراحت و پر شدن بطن‌هاست.'
-],
-
-[
-'Was ist das Reizleitungssystem?',
-'Es erzeugt und leitet elektrische Erregungen weiter, die die koordinierte Herzaktivität ermöglichen.',
-'سیستم هدایت تحریک الکتریکی، ضربان هماهنگ قلب را ایجاد و منتقل می‌کند.'
-],
-
-[
-'Wo entsteht normalerweise der elektrische Impuls des Herzens?',
-'Im Sinusknoten.',
-'تحریک طبیعی قلب معمولاً در گره سینوسی ایجاد می‌شود.'
-],
-
-[
-'Welche Bestandteile gehören zum Reizleitungssystem?',
-'Sinusknoten, AV-Knoten, His-Bündel, Tawara-Schenkel und Purkinje-Fasern.',
-'گره سینوسی، گره AV، دسته هیس، شاخه‌های تاوارا و فیبرهای پورکینژه.'
-],
-
-[
-'Was ist ein EKG?',
-'Eine Aufzeichnung der elektrischen Aktivität des Herzens.',
-'نوار قلب ثبت فعالیت الکتریکی قلب است.'
-],
-
-[
-'Wofür steht die P-Welle?',
-'Für die Erregung der Vorhöfe.',
-'موج P نشان‌دهنده تحریک دهلیزهاست.'
-],
-
-[
-'Wofür steht der QRS-Komplex?',
-'Für die Erregung der Herzkammern.',
-'کمپلکس QRS نشان‌دهنده تحریک بطن‌هاست.'
-],
-
-[
-'Wofür steht die T-Welle?',
-'Für die Repolarisation der Herzkammern.',
-'موج T نشان‌دهنده بازگشت الکتریکی بطن‌هاست.'
-],
-
-[
-'Was ist die Aufgabe der Arterien?',
-'Sie führen Blut vom Herzen weg.',
-'شریان‌ها خون را از قلب دور می‌کنند.'
-],
-
-[
-'Was ist die Aufgabe der Venen?',
-'Sie führen Blut zum Herzen zurück.',
-'وریدها خون را به قلب برمی‌گردانند.'
-],
-
-[
-'Was ist die Aufgabe der Kapillaren?',
-'Stoff- und Gasaustausch zwischen Blut und Gewebe.',
-'محل تبادل مواد و گازها بین خون و بافت.'
-],
-
-[
-'Was bedeutet Windkesselfunktion?',
-'Aorta und große elastische Arterien speichern während der Systole elastische Energie und unterstützen den Blutfluss während der Diastole.',
-'آئورت و شریان‌های بزرگ در سیستول انرژی الاستیک ذخیره کرده و در دیاستول به ادامه جریان خون کمک می‌کنند.'
-],
-
-[
-'Was sind Herzkranzgefäße?',
-'Koronararterien, die den Herzmuskel mit Blut und Sauerstoff versorgen.',
-'عروق کرونر، رگ‌هایی هستند که عضله قلب را با خون و اکسیژن تغذیه می‌کنند.'
-],
-
-[
-'Was ist KHK?',
-'Koronare Herzkrankheit: Erkrankung bzw. Verengung der Herzkranzgefäße.',
-'بیماری عروق کرونر؛ بیماری یا تنگی عروق تغذیه‌کننده قلب.'
-],
-
-[
-'Was ist ein Herzinfarkt?',
-'Ein Verschluss eines Koronargefäßes mit Schädigung von Herzmuskelgewebe.',
-'انسداد یک رگ کرونر که باعث آسیب عضله قلب می‌شود.'
-],
-
-[
-'Was ist Herzinsuffizienz?',
-'Eine eingeschränkte Pumpfunktion des Herzens.',
-'کاهش توان پمپاژ قلب.'
-],
-
-[
-'Welche Zeichen können bei Herzinsuffizienz auftreten?',
-'Zum Beispiel Dyspnoe, Ödeme, Gewichtszunahme oder Zyanose.',
-'مثلاً تنگی نفس، ورم، افزایش وزن یا کبودی.'
-],
-
-[
-'Was ist Myokarditis?',
-'Eine Entzündung des Herzmuskels.',
-'التهاب عضله قلب.'
-],
-
-[
-'Was ist Endokarditis?',
-'Eine Entzündung der Herzinnenhaut.',
-'التهاب لایه داخلی قلب.'
-],
-
-[
-'Was ist Perikarditis?',
-'Eine Entzündung des Herzbeutels.',
-'التهاب کیسه قلب.'
-],
-
-[
-'Was sind Herzrhythmusstörungen?',
-'Störungen der Herzfrequenz oder des Herzrhythmus durch Probleme der Reizbildung oder Reizleitung.',
-'اختلال در تعداد یا نظم ضربان قلب به علت مشکل در ایجاد یا انتقال تحریک.'
-],
-
-[
-'Welche Symptome können bei Herzerkrankungen auftreten?',
-'Auffällige Vitalwerte, Dyspnoe, Ödeme, Zyanose, Thoraxschmerzen, Synkopen, Schwindel oder Palpitationen.',
-'علائم می‌توانند شامل علائم حیاتی غیرطبیعی، تنگی نفس، ورم، کبودی، درد قفسه سینه، سنکوپ، سرگیجه یا تپش قلب باشند.'
-],
-
-[
-'Was ist bei der Mobilisation eines Herzpatienten wichtig?',
-'Belastungsgrenze beachten. Bei Dyspnoe, Schmerzen oder Unwohlsein die Belastung abbrechen und den Patienten beobachten.',
-'حد تحمل بیمار را رعایت کن. در تنگی نفس، درد یا ناراحتی فعالیت را متوقف کن.'
-],
-
-[
-'Was ist bei Verdacht auf Herzinfarkt wichtig?',
-'Patient nicht allein lassen, Hilfe holen, Vitalparameter und SpO₂ kontrollieren und weitere Notfallmaßnahmen nach Standard durchführen.',
-'بیمار را تنها نگذار، کمک بخواه و علائم حیاتی و SpO₂ را بررسی کن.'
-]
-
-],
-
-questions:[
-
-[
-'Wie heißt der rechte Vorhof auf Latein?',
-[
-'Atrium sinistrum',
-'Atrium dextrum',
-'Ventriculus dexter'
-],
-1
-],
-
-[
-'Wie heißt die linke Herzkammer auf Latein?',
-[
-'Ventriculus dexter',
-'Atrium sinistrum',
-'Ventriculus sinister'
-],
-2
-],
-
-[
-'Welche Klappe liegt zwischen rechtem Vorhof und rechter Herzkammer?',
-[
-'Mitralklappe',
-'Trikuspidalklappe',
-'Aortenklappe'
-],
-1
-],
-
-[
-'Welche Klappe liegt zwischen linkem Vorhof und linker Herzkammer?',
-[
-'Trikuspidalklappe',
-'Pulmonalklappe',
-'Mitralklappe'
-],
-2
-],
-
-[
-'Welche Klappen sind Segelklappen?',
-[
-'Trikuspidal- und Mitralklappe',
-'Aorten- und Pulmonalklappe',
-'Nur die Aortenklappe'
-],
-0
-],
-
-[
-'Welche Klappen sind Taschenklappen?',
-[
-'Trikuspidal- und Mitralklappe',
-'Pulmonal- und Aortenklappe',
-'Nur die Mitralklappe'
-],
-1
-],
-
-[
-'Welche Schicht ist die Muskelschicht des Herzens?',
-[
-'Endokard',
-'Myokard',
-'Perikard'
-],
-1
-],
-
-[
-'Welche Herzhälfte pumpt sauerstoffarmes Blut zur Lunge?',
-[
-'Die rechte',
-'Die linke',
-'Beide'
-],
-0
-],
-
-[
-'Was ist die Systole?',
-[
-'Entspannungs- und Füllungsphase',
-'Anspannungs- und Auswurfphase',
-'Stillstand des Herzens'
-],
-1
-],
-
-[
-'Was ist die Diastole?',
-[
-'Entspannungs- und Füllungsphase',
-'Auswurfphase',
-'Herzstillstand'
-],
-0
-],
-
-[
-'Wo entsteht normalerweise der elektrische Impuls des Herzens?',
-[
-'Im Sinusknoten',
-'In der Aorta',
-'In der Mitralklappe'
-],
-0
-],
-
-[
-'Welche Struktur folgt im Reizleitungssystem auf den Sinusknoten?',
-[
-'AV-Knoten',
-'Aorta',
-'Pulmonalklappe'
-],
-0
-],
-
-[
-'Wofür steht die P-Welle im EKG?',
-[
-'Erregung der Vorhöfe',
-'Erregung der Herzkammern',
-'Repolarisation der Herzkammern'
-],
-0
-],
-
-[
-'Wofür steht der QRS-Komplex?',
-[
-'Erregung der Vorhöfe',
-'Erregung der Herzkammern',
-'Repolarisation der Vorhöfe'
-],
-1
-],
-
-[
-'Wofür steht die T-Welle?',
-[
-'Erregung der Vorhöfe',
-'Erregung der Herzkammern',
-'Repolarisation der Herzkammern'
-],
-2
-],
-
-[
-'Was bedeutet KHK?',
-[
-'Koronare Herzkrankheit',
-'Kardiale Körper-Hypothermie',
-'Keine Herzklappen'
-],
-0
-],
-
-[
-'Was ist ein EKG?',
-[
-'Messung des Blutzuckers',
-'Aufzeichnung der elektrischen Herzaktivität',
-'Messung der Körpertemperatur'
-],
-1
-],
-
-[
-'Was kann ein Zeichen einer Herzinsuffizienz sein?',
-[
-'Ödeme und Dyspnoe',
-'Nur gesteigerter Appetit',
-'Immer niedrige Temperatur'
-],
-0
-],
-
-[
-'Was ist Myokarditis?',
-[
-'Entzündung des Herzmuskels',
-'Entzündung der Haut',
-'Entzündung der Lunge'
-],
-0
-],
-
-[
-'Was ist Endokarditis?',
-[
-'Entzündung des Herzbeutels',
-'Entzündung der Herzinnenhaut',
-'Entzündung der Niere'
-],
-1
-],
-
-[
-'Was ist Perikarditis?',
-[
-'Entzündung des Herzbeutels',
-'Entzündung der Herzklappe',
-'Entzündung des Magens'
-],
-0
-],
-
-[
-'Was ist bei Verdacht auf akuten Herzinfarkt wichtig?',
-[
-'Patient allein lassen',
-'Hilfe holen und Patient überwachen',
-'Erst am nächsten Tag kontrollieren'
-],
-1
-]
-
-]
-
-},
-
-
-
-/* =========================================================
-   INTERTRIGO
-========================================================= */
-
-intertrigo:{
-
-title:'🩹 Intertrigo',
-
-cards:[
-
-[
-'Was ist Intertrigo?',
-'Intertrigo ist eine entzündliche Hautveränderung, die vor allem in Hautfalten durch Feuchtigkeit, Wärme und Reibung entstehen kann.',
-'اینترتریگو التهاب و آسیب پوستی است که معمولاً در چین‌های پوستی به علت رطوبت، گرما و اصطکاک ایجاد می‌شود.'
-],
-
-[
-'Wo tritt Intertrigo häufig auf?',
-'Zum Beispiel unter der Brust, in der Leiste, zwischen Hautfalten, unter dem Bauch oder in der Achselhöhle.',
-'مثلاً زیر سینه، کشاله ران، بین چین‌های پوستی، زیر شکم یا زیر بغل.'
-],
-
-[
-'Welche Faktoren begünstigen Intertrigo?',
-'Feuchtigkeit, Wärme, Reibung, eingeschränkte Hautbelüftung und eine erschwerte Hautpflege.',
-'رطوبت، گرما، اصطکاک، تهویه کم پوست و دشواری در مراقبت از پوست.'
-],
-
-[
-'Warum ist Feuchtigkeit problematisch?',
-'Feuchte Haut kann aufweichen und dadurch empfindlicher gegenüber Reibung und Hautschäden werden.',
-'رطوبت باعث نرم و آسیب‌پذیر شدن پوست شده و احتمال آسیب ناشی از اصطکاک را بیشتر می‌کند.'
-],
-
-[
-'Welche Menschen haben ein erhöhtes Risiko?',
-'Zum Beispiel Menschen mit ausgeprägten Hautfalten, starkem Schwitzen, eingeschränkter Mobilität oder erhöhtem Pflegebedarf.',
-'افرادی با چین‌های پوستی زیاد، تعریق زیاد، تحرک محدود یا نیاز بیشتر به مراقبت، خطر بیشتری دارند.'
-],
-
-[
-'Wie kann Intertrigo aussehen?',
-'Die Haut kann gerötet, aufgeweicht, gereizt, wund oder schmerzhaft sein.',
-'پوست می‌تواند قرمز، مرطوب و نرم‌شده، تحریک‌شده، زخمی یا دردناک باشد.'
-],
-
-[
-'Was ist bei der Hautbeobachtung wichtig?',
-'Hautfarbe, Feuchtigkeit, Geruch, Schmerzen, Hautzustand und mögliche Veränderungen beobachten.',
-'رنگ پوست، رطوبت، بو، درد، وضعیت پوست و تغییرات احتمالی را بررسی کن.'
-],
-
-[
-'Warum müssen Hautfalten sorgfältig getrocknet werden?',
-'Um verbleibende Feuchtigkeit zu reduzieren und die Haut zu schützen.',
-'برای کاهش رطوبت باقی‌مانده و محافظت از پوست.'
-],
-
-[
-'Wie sollte man Hautfalten trocknen?',
-'Vorsichtig und gründlich trocken tupfen, ohne die Haut durch starkes Reiben zusätzlich zu reizen.',
-'با ملایمت و به‌طور کامل خشک کن؛ پوست را شدید مالش نده.'
-],
-
-[
-'Was ist ein wichtiges Ziel der Intertrigo-Prophylaxe?',
-'Hautfalten möglichst trocken, sauber und frei von unnötiger Reibung halten.',
-'هدف مهم پیشگیری این است که چین‌های پوستی تا حد امکان خشک، تمیز و بدون اصطکاک اضافی باشند.'
-],
-
-[
-'Was ist bei der Körperpflege bei Intertrigo wichtig?',
-'Hautfalten kontrollieren, vorsichtig reinigen, sorgfältig trocknen und Hautveränderungen beobachten.',
-'چین‌های پوستی را بررسی، با ملایمت تمیز و کاملاً خشک کن و تغییرات پوست را مشاهده کن.'
-],
-
-[
-'Was sollte man bei einer auffälligen Hautveränderung dokumentieren?',
-'Zum Beispiel Ort, Aussehen, Größe bzw. Ausdehnung, Schmerzen, Feuchtigkeit und Veränderungen im Verlauf.',
-'محل، ظاهر، اندازه یا گسترش، درد، رطوبت و تغییرات در طول زمان را ثبت کن.'
-],
-
-[
-'Wann sollte eine Hautveränderung weitergegeben werden?',
-'Bei deutlicher Verschlechterung, starken Schmerzen, offenen Stellen, auffälligem Geruch oder anderen ungewöhnlichen Veränderungen.',
-'در صورت بدتر شدن واضح، درد شدید، زخم باز، بوی غیرطبیعی یا تغییرات غیرعادی باید گزارش شود.'
-],
-
-[
-'Warum ist Reibung bei Intertrigo ungünstig?',
-'Reibung kann die bereits gereizte Haut zusätzlich schädigen.',
-'اصطکاک می‌تواند پوست از قبل تحریک‌شده را بیشتر آسیب بزند.'
-],
-
-[
-'Was sollte man bei der Pflege vermeiden?',
-'Starkes Reiben und unnötige Feuchtigkeit in Hautfalten.',
-'از مالش شدید و باقی گذاشتن رطوبت غیرضروری در چین‌های پوستی خودداری کن.'
-],
-
-[
-'Was ist bei der Intimpflege und Hautfaltenpflege besonders wichtig?',
-'Privatsphäre, Würde, Beobachtung der Haut und eine schonende Durchführung.',
-'حفظ حریم شخصی و کرامت بیمار، مشاهده پوست و انجام ملایم مراقبت اهمیت دارد.'
-]
-
-],
-
-questions:[
-
-[
-'Was ist Intertrigo?',
-[
-'Eine entzündliche Hautveränderung in Hautfalten',
-'Eine Knochenverletzung',
-'Eine Erkrankung des Herzens'
-],
-0
-],
-
-[
-'Wo tritt Intertrigo häufig auf?',
-[
-'Nur an den Händen',
-'In Hautfalten, z. B. unter der Brust oder in der Leiste',
-'Nur am Kopf'
-],
-1
-],
-
-[
-'Welche Faktoren begünstigen Intertrigo?',
-[
-'Feuchtigkeit, Wärme und Reibung',
-'Nur kalte Luft',
-'Nur Bewegung'
-],
-0
-],
-
-[
-'Warum ist Feuchtigkeit in Hautfalten problematisch?',
-[
-'Die Haut wird widerstandsfähiger',
-'Die Haut kann aufweichen und empfindlicher werden',
-'Die Haut wird immer dicker'
-],
-1
-],
-
-[
-'Was kann bei Intertrigo beobachtet werden?',
-[
-'Rötung und gereizte Haut',
-'Nur trockene Lippen',
-'Nur Haarausfall'
-],
-0
-],
-
-[
-'Welche Maßnahme ist bei der Pflege besonders wichtig?',
-[
-'Hautfalten gründlich und vorsichtig trocknen',
-'Hautfalten stark rubbeln',
-'Feuchtigkeit absichtlich in der Hautfalte lassen'
-],
-0
-],
-
-[
-'Wie sollte man gereizte Haut trocknen?',
-[
-'Stark reiben',
-'Vorsichtig trocken tupfen',
-'Gar nicht trocknen'
-],
-1
-],
-
-[
-'Was gehört zur Hautbeobachtung?',
-[
-'Hautfarbe, Feuchtigkeit, Geruch und Schmerzen',
-'Nur Körpergröße',
-'Nur Puls'
-],
-0
-],
-
-[
-'Was sollte bei einer deutlichen Verschlechterung gemacht werden?',
-[
-'Ignorieren',
-'Beobachten, dokumentieren und entsprechend weitergeben',
-'Die Veränderung verstecken'
-],
-1
-],
-
-[
-'Was sollte bei Intertrigo vermieden werden?',
-[
-'Starkes Reiben',
-'Schonende Reinigung',
-'Sorgfältiges Trocknen'
-],
-0
-],
-
-[
-'Was ist ein Ziel der Intertrigo-Prophylaxe?',
-[
-'Hautfalten möglichst trocken und geschützt halten',
-'Mehr Feuchtigkeit in Hautfalten erzeugen',
-'Die Haut absichtlich reizen'
-],
-0
-],
-
-[
-'Was kann bei der Dokumentation wichtig sein?',
-[
-'Ort und Aussehen der Hautveränderung',
-'Nur der Name des Patienten',
-'Nur die Uhrzeit des Mittagessens'
-],
-0
-]
-
-]
-
-}
-
+ puls:{title:'💓 Puls',cards:[
+ ['Was beurteilt man beim Puls?','Frequenz, Rhythmus und Qualität.','فرکانس، ریتم و کیفیت نبض.'],
+ ['Wo misst man den Puls häufig?','An der A. radialis; alternativ z. B. A. carotis oder A. femoralis.','معمولاً روی شریان رادیال در مچ دست.'],
+ ['Wie zählt man einen regelmäßigen Puls?','15 Sekunden zählen und mit 4 multiplizieren.','۱۵ ثانیه بشمار و در ۴ ضرب کن.'],
+ ['Wie zählt man einen unregelmäßigen Puls?','Eine volle Minute zählen.','در ریتم نامنظم، یک دقیقه کامل بشمار.'],
+ ['Was bedeutet Bradykardie?','Beim Erwachsenen meist unter 60 Schläge/min.','معمولاً کمتر از ۶۰ ضربه در دقیقه.'],
+ ['Was kann eine Tachykardie auslösen?','Zum Beispiel Belastung, Schmerz, Angst oder Fieber.','فعالیت، درد، ترس یا تب می‌توانند باعث افزایش نبض شوند.'],
+ ['Wann sollte man zusätzliche Vitalparameter erheben?','Bei auffälligem Puls oder Verschlechterung: z. B. Blutdruck, Atmung, Temperatur und ggf. SpO₂.','در نبض غیرطبیعی یا بدتر شدن وضعیت بیمار، علائم حیاتی دیگر را بررسی کن.']
+],questions:[
+ ['Welche drei Kriterien gehören zur Pulsbeurteilung?',['Frequenz, Rhythmus, Qualität','Nur Blutdruck und Temperatur','Nur die Hautfarbe'],0],
+ ['Bei regelmäßigem Puls zählt man 15 Sekunden. Was macht man danach?',['Durch 2 teilen','Mit 4 multiplizieren','Mit 10 dividieren'],1],
+ ['Bei unregelmäßigem Puls misst man wie lange?',['5 Sekunden','15 Sekunden','60 Sekunden'],2],
+ ['Welche Frequenz spricht beim Erwachsenen typischerweise für Bradykardie?',['Unter 60/min','Über 100/min','Über 180/min'],0],
+ ['Was soll man bei einem auffälligen Puls zusätzlich kontrollieren?',['Blutdruck, Atmung, Temperatur und ggf. SpO₂','Nur die Körpergröße','Nur das Gewicht'],0],
+ ['Welche Aussage zur Pulsbeurteilung ist richtig?',['Nur die Frequenz ist wichtig','Frequenz, Rhythmus und Qualität werden beurteilt','Nur der Blutdruck wird beurteilt'],1]
+]},
+ blutdruck:{title:'🩸 Blutdruck',cards:[
+ ['Was bedeutet systolischer Blutdruck?','Druck in den großen Arterien während der Systole bzw. Auswurfphase.','فشار در شریان‌های بزرگ هنگام انقباض و خروج خون از قلب.'],
+ ['Was bedeutet diastolischer Blutdruck?','Druck in den großen Arterien während der Diastole bzw. Erschlaffungsphase.','فشار هنگام استراحت قلب.'],
+ ['Welche Einheit verwendet man?','mmHg = Millimeter Quecksilbersäule.','واحد میلی‌متر جیوه.'],
+ ['Was ist die Windkesselfunktion?','Aorta und große Arterien speichern während der Systole elastische Energie und verhindern einen starken Druckabfall in der Diastole.','آئورت و شریان‌های بزرگ کمک می‌کنند فشار در زمان دیاستول بیش از حد پایین نیاید.'],
+ ['Wie misst man indirekt?','Auskultatorisch, palpatorisch oder oszillatorisch mit Manschette.','با گوشی، لمس نبض یا دستگاه دیجیتال.'],
+ ['Was ist bei der Manschette wichtig?','Manschette auf Herzhöhe; passende Größe verwenden.','کاف در ارتفاع قلب و با اندازه مناسب باشد.'],
+ ['An welchem Arm sollte man nicht messen?','Nie an einem Arm mit Dialyse-Shunt; bei Schädigung möglichst den gesunden Arm nutzen.','روی دست دارای شانت دیالیز فشار نگیر؛ در آسیب یک دست، دست سالم را ترجیح بده.'],
+ ['Was tun bei einem auffälligen Wert nach Aufregung oder Anstrengung?','Patient entspannen lassen und nach einigen Minuten erneut messen.','بیمار را آرام کن و پس از چند دقیقه دوباره اندازه بگیر.'],
+ ['Wann Arzt informieren?','Bei unerwarteten Änderungen, stark erhöhten Werten, anhaltender milder Hypertonie, Symptomen bei niedrigem Wert oder mehreren auffälligen Vitalparametern.','در تغییرات غیرمنتظره، فشار خیلی بالا، علائم همراه فشار پایین یا چند علامت حیاتی غیرطبیعی.']
+],questions:[
+ ['Welche Aussage zur Blutdruckmanschette ist richtig?',['Immer unter Herzhöhe','In Herzhöhe und passende Größe','Nur am Bein verwenden'],1],
+ ['Wo darf man niemals routinemäßig den Blutdruck messen?',['Am Arm mit Dialyse-Shunt','Am gesunden Arm','An beiden Armen bei Erstkontrolle'],0],
+ ['Was bedeutet mmHg?',['Millimeter Herzfrequenz','Millimeter Quecksilbersäule','Messmethode Herzgeräusch'],1],
+ ['Was ist bei einem auffälligen Wert nach Stress sinnvoll?',['Sofort ignorieren','Patient entspannen lassen und nachmessen','Manschette entfernen und nicht dokumentieren'],1]
+]},
+ herz:{title:'❤️ Herz & Kreislauf',cards:[
+ ['Welche Aufgabe hat die rechte Herzhälfte?','Sie pumpt sauerstoffarmes Blut in Richtung Lunge.','نیمه راست قلب خون کم‌اکسیژن را به سمت ریه می‌فرستد.'],
+ ['Welche Aufgabe hat die linke Herzhälfte?','Sie pumpt sauerstoffreiches Blut über die Aorta in den Körperkreislauf.','نیمه چپ خون اکسیژن‌دار را از طریق آئورت به بدن می‌فرستد.'],
+ ['Welche vier Herzklappen gibt es?','Trikuspidalklappe, Pulmonalklappe, Mitralklappe und Aortenklappe.','دریچه سه‌لتی، ریوی، میترال و آئورتی.'],
+ ['Wie fließt das Blut durch das Herz?','Körper → rechter Vorhof → Trikuspidalklappe → rechte Kammer → Pulmonalklappe → Lunge → linker Vorhof → Mitralklappe → linke Kammer → Aortenklappe → Körper.','مسیر خون از بدن به قلب راست، ریه، قلب چپ و سپس بدن.'],
+ ['Welche Symptome können bei Herzerkrankungen auftreten?','Auffällige Vitalwerte, Dyspnoe, Ödeme, Zyanose, Thoraxschmerzen, Synkopen, Schwindel und Palpitationen.','علائم شامل تنگی نفس، ورم، کبودی، درد قفسه سینه، سنکوپ و تپش قلب.'],
+ ['Was ist bei der Mobilisation wichtig?','Belastungsgrenze beachten; bei Dyspnoe, Schmerzen oder Unwohlsein abbrechen, Vitalparameter erheben und dokumentieren.','حد تحمل بیمار را رعایت کن؛ در تنگی نفس یا درد فعالیت را متوقف کن.'],
+ ['Warum kann Oberkörperhochlage hilfreich sein?','Sie wird häufig als angenehm empfunden und kann das Herz bzw. die Atmung entlasten.','بالا آوردن نیم‌تنه می‌تواند احساس راحتی و کاهش فشار بر قلب و تنفس ایجاد کند.'],
+ ['Was ist KHK?','Koronare Herzkrankheit: Verengung der Herzkranzgefäße, häufig durch Arteriosklerose.','بیماری عروق کرونر؛ تنگ شدن عروق تغذیه‌کننده قلب.'],
+ ['Was ist ein Herzinfarkt?','Ein Verschluss eines Koronargefäßes mit nachfolgender Schädigung bzw. Nekrose von Herzmuskelgewebe.','انسداد عروق کرونر که موجب آسیب و مرگ بخشی از عضله قلب می‌شود.'],
+ ['Was ist bei Verdacht auf Herzinfarkt pflegerisch wichtig?','Patient nicht allein lassen, Hilfe holen, Herzbettlage/Oberkörper hoch nach Situation, Vitalparameter und SpO₂ erfassen, weitere Notfallmaßnahmen nach Standard.','بیمار را تنها نگذار، کمک بخواه و علائم حیاتی و اشباع اکسیژن را بررسی کن.'],
+ ['Was bedeutet Herzinsuffizienz?','Eine verminderte kardiale Pumpfunktion; sie kann akut oder chronisch sein.','کاهش توان پمپاژ قلب؛ می‌تواند حاد یا مزمن باشد.'],
+ ['Welche Zeichen passen zu Herzinsuffizienz?','Dyspnoe, Ödeme, Gewichtszunahme, Zyanose oder feuchte Atemgeräusche können auftreten.','تنگی نفس، ورم، افزایش وزن، کبودی یا صداهای مرطوب تنفسی.'],
+ ['Was ist der Unterschied zwischen Links- und Rechtsherzinsuffizienz?','Links: Rückstau eher in die Lunge. Rechts: Rückstau eher in den Körperkreislauf.','نارسایی چپ بیشتر احتقان ریوی؛ نارسایی راست بیشتر احتقان سیستمیک ایجاد می‌کند.'],
+ ['Was ist ein EKG?','Eine Aufzeichnung der elektrischen Aktivität des Herzens.','ثبت فعالیت الکتریکی قلب.'],
+ ['Welche EKG-Arten kennst du?','Monitor-, Ruhe-, Belastungs- und Langzeit-EKG.','مانیتور، استراحت، فعالیت و هولتر/بلندمدت.'],
+ ['Was ist Endokarditis?','Entzündung der Herzinnenhaut, häufig bakteriell.','التهاب لایه داخلی قلب، اغلب باکتریایی.'],
+ ['Was ist Myokarditis?','Entzündung des Herzmuskels, häufig viral.','التهاب عضله قلب، اغلب ویروسی.'],
+ ['Was ist Perikarditis?','Entzündung des Herzbeutels.','التهاب کیسه اطراف قلب.'],
+ ['Was sind Herzrhythmusstörungen?','Störungen der Herzfrequenz und/oder Regelmäßigkeit durch Probleme der Reizbildung oder Reizleitung.','اختلال در تعداد یا نظم ضربان به علت مشکل در تولید یا انتقال تحریک الکتریکی.'],
+ ['Welche Pflegeaufgaben gehören zum Medikamentenmanagement?','Regelmäßige Einnahme unterstützen, Wirkung und Nebenwirkungen beobachten, Vitalwerte kontrollieren und Auffälligkeiten melden.','مصرف منظم، بررسی اثر و عوارض، کنترل علائم حیاتی و گزارش موارد غیرعادی.'],
+ ['Was ist ein Herzschrittmacher?','Ein Herzschrittmacher unterstützt das Herz bei bestimmten Herzrhythmusstörungen durch elektrische Impulse.','ضربان‌ساز قلب در برخی اختلالات ریتم قلب با ایمپالس‌های الکتریکی از ضربان قلب حمایت می‌کند.'],
+ ['Welche Formen des Herzschrittmachers werden unterschieden?','Permanenter Herzschrittmacher: unter die Haut implantiert. Passagerer Herzschrittmacher: Steuerungseinheit außerhalb des Körpers, Sonden verlaufen über ein Blutgefäß zum Herzen.','نوع دائمی زیر پوست کاشته می‌شود؛ نوع موقت دستگاه کنترل بیرون بدن است و سیم‌ها از طریق رگ به قلب می‌رسند.'],
+ ['Was ist bei einem Patienten nach Herzschrittmacher-Implantation pflegerisch wichtig?','Wundkontrolle und Verbandwechsel; außerdem Vitalparameter und Herzrhythmus beobachten.','کنترل زخم و تعویض پانسمان؛ همچنین بررسی علائم حیاتی و ریتم قلب.']
+],questions:[
+ ['Welche Herzhälfte pumpt sauerstoffarmes Blut zur Lunge?',['Die rechte','Die linke','Beide immer direkt'],0],
+ ['Welche Klappe liegt zwischen linkem Vorhof und linker Kammer?',['Trikuspidalklappe','Mitralklappe','Pulmonalklappe'],1],
+ ['Was ist eine typische pflegerische Reaktion bei Dyspnoe während der Mobilisation?',['Weiter machen','Maßnahme abbrechen, Vitalparameter erheben und informieren','Patient allein lassen'],1],
+ ['Was bedeutet KHK?',['Koronare Herzkrankheit','Kardiale Körper-Hypothermie','Keine Herzklappen'],0],
+ ['Welche Untersuchung zeichnet die elektrische Herzaktivität auf?',['EKG','Blutzucker','Spirometrie'],0],
+ ['Was ist ein mögliches Zeichen einer Herzinsuffizienz?',['Ödeme und Dyspnoe','Nur gesunder Appetit','Immer niedrige Temperatur'],0],
+ ['Was ist bei Verdacht auf akuten Herzinfarkt wichtig?',['Patient allein lassen','Hilfe holen und Patient überwachen','Erst am nächsten Tag messen'],1],
+ ['Welche Erkrankung betrifft die Herzmuskelschicht?',['Myokarditis','Endokarditis','Perikarditis'],0],
+ ['Was ist ein Herzschrittmacher?',['Ein Gerät zur Unterstützung des Herzrhythmus durch elektrische Impulse','Ein Gerät zur Blutdruckmessung','Ein Gerät zur Sauerstoffgabe'],0],
+ ['Wo wird ein permanenter Herzschrittmacher implantiert?',['Unter die Haut','In die Lunge','In den Magen'],0]
+]},
+
+ koerperpflege:{title:'🧴 Körperpflege & Haut',cards:[
+ ['Welche Kriterien werden bei der Hautbeobachtung beurteilt?','Hautfarbe, Hauttemperatur, Oberfläche und Hautturgor.','رنگ، دما، سطح و قوام پوست.'],
+ ['Welche Bedeutung kann eine Hautrötung haben?','Eine Vasodilatation, z. B. bei Anstrengung, Fieber oder Verbrennung.','گشادشدن عروق؛ مثلاً در فعالیت، تب یا سوختگی.'],
+ ['Was kann Hautblässe bedeuten?','Vasokonstriktion, Anämie, Hypotonie oder Schock.','تنگ‌شدن عروق، کم‌خونی، افت فشار یا شوک.'],
+ ['Was bedeutet Zyanose?','Blaufärbung durch verminderte Sauerstoffsättigung des Blutes.','کبودشدن به علت کاهش اشباع اکسیژن خون.'],
+ ['Was zeigt eine lokale Überwärmung?','Sie kann ein Zeichen einer Entzündung sein.','می‌تواند نشانه التهاب باشد.'],
+ ['Was bedeutet ein verminderter Hautturgor?','Schlaffe Haut mit stehender Hautfalte, z. B. bei Dehydratation.','پوست شل و چین پوستی باقی‌مانده؛ مثلاً در کم‌آبی.'],
+ ['Welche Aufgabe hat der Säureschutzmantel?','Barriere gegen Krankheitserreger und Schutz vor Austrocknung; pH etwa 5,5.','محافظت در برابر میکروب‌ها و خشکی؛ pH حدود ۵٫۵.'],
+ ['Wann wird das Waschwasser gewechselt?','Vor der Intimpflege, bei sichtbarer Verschmutzung und nach Kontamination.','قبل از مراقبت ناحیه تناسلی و هنگام آلودگی آب.'],
+ ['Warum werden Hautfalten gründlich getrocknet?','Um Mazeration zu vermeiden.','برای جلوگیری از خیس‌خوردگی و آسیب پوست.'],
+ ['Wie wird bei der Intimpflege grundsätzlich gewaschen?','Von der Symphyse zum Anus; bei der Frau von den Leisten zur Harnröhrenöffnung.','از سمفیز به سمت مقعد؛ در زن از کشاله ران به سمت مجرای ادرار.'],
+ ['Was ist beim Mann nach dem Zurückziehen der Vorhaut wichtig?','Vorhaut wieder zurückschieben, um Paraphimose zu vermeiden.','پوست ختنه‌گاه دوباره به جای خود برگردد تا پارافیموز ایجاد نشود.'],
+ ['Wann wird eine beruhigende Waschung eingesetzt?','Bei Unruhe, Agitation oder Schmerzen; 38–39 °C, in Haarwuchsrichtung.','در بی‌قراری یا درد؛ آب ۳۸ تا ۳۹ درجه و در جهت رشد مو.'],
+ ['Wann wird eine belebende Waschung eingesetzt?','Bei Bewusstseinsstörung, Somnolenz oder Depression; 18–22 °C, gegen die Haarwuchsrichtung.','در اختلال هوشیاری یا خواب‌آلودگی؛ آب ۱۸ تا ۲۲ درجه و خلاف جهت رشد مو.'],
+ ['Was ist bei einer therapeutischen Waschung wichtig?','Eine Hand bleibt in Kontakt; wenig sprechen, erklären, beobachten und bei Unwohlsein abbrechen.','یک دست در تماس بماند؛ توضیح بده، مشاهده کن و در ناراحتی قطع کن.'],
+ ['Wie werden Zahnprothesen gepflegt?','Nach jeder Mahlzeit abspülen und mindestens einmal täglich putzen; zuerst die Oberkieferprothese entfernen.','بعد از هر غذا آبکشی و روزی یک‌بار تمیز شوند؛ ابتدا پروتز فک بالا برداشته شود.'],
+ ['Warum sind Wattestäbchen im Gehörgang kontraindiziert?','Sie können Ohrenschmalz tiefer hineinschieben.','ممکن است جرم گوش را عمیق‌تر وارد کنند.'],
+ ['Wie wird die Augenpflege bei sedierten Patienten laut Text durchgeführt?','Mit 0,9 % NaCl und sterilen Kompressen von außen nach innen.','با سرم نمکی ۰٫۹ درصد و کمپرس استریل از بیرون به داخل.'],
+ ['Wie oft kann eine Haarwäsche erfolgen?','Etwa ein- bis zweimal pro Woche, je nach Bedarf.','حدود یک تا دو بار در هفته، بسته به نیاز.'],
+ ['Warum ist Nassrasur bei Antikoagulanzien problematisch?','Wegen der erhöhten Blutungsgefahr.','به علت خطر بیشتر خونریزی.'],
+ ['Wie werden Finger- und Zehennägel geschnitten?','Fingernägel rund, Zehennägel gerade.','ناخن دست گرد و ناخن پا صاف.'],
+ ['Wer sollte bei Diabetes die medizinische Fußpflege durchführen?','Medizinische Podologen wegen des erhöhten Wundinfektionsrisikos.','پودولوگ پزشکی به علت خطر بیشتر عفونت زخم.'],
+ ['Was ist bei der Kleidung wichtig?','Bequem, nicht einengend; Schuhe sollen bei der Mobilisation sicheren Stand bieten.','لباس راحت و کفش با ثبات مناسب هنگام حرکت.']
+ ],questions:[
+ ['Welche vier Kriterien gehören zur Hautbeobachtung?',['Farbe, Temperatur, Oberfläche und Turgor','Nur Gewicht und Größe','Nur Puls und Blutdruck'],0],
+ ['Welcher pH-Wert wird für den Säureschutzmantel genannt?',['2,0','5,5','9,5'],1],
+ ['Wann wird das Waschwasser gewechselt?',['Nie','Vor der Intimpflege und bei Kontamination','Nur am Schichtende'],1],
+ ['Warum werden Hautfalten gründlich getrocknet?',['Zur Mazerationsprophylaxe','Zur Blutdrucksenkung','Damit die Haut kälter wird'],0],
+ ['Welche Richtung gilt bei der weiblichen Intimpflege?',['Vom Anus zu den Leisten','Von den Leisten zur Harnröhrenöffnung','Beliebige Richtung'],1],
+ ['Welche Waschung passt bei Unruhe und Schmerzen?',['Belebende','Beruhigende','Keine'],1],
+ ['Welche Temperatur nennt der Text für die belebende Waschung?',['18–22 °C','38–39 °C','50–60 °C'],0],
+ ['Was ist bei der Ohrenpflege richtig?',['Wattestäbchen tief einführen','Ohrmuschel waschen, keine Wattestäbchen im Gehörgang','Öl tief einfüllen'],1],
+ ['Wie werden Zehennägel geschnitten?',['Rund','Gerade','Spitz'],1],
+ ['Wer übernimmt bei Diabetes möglichst die medizinische Fußpflege?',['Medizinische Podologen','Jeder ohne Anleitung','Nur Angehörige'],0]
+ ]}
+
+ ,naehe:{title:'🤝 Nähe · Distanz & Berührung',cards:[
+ ['Was bedeutet körperliche Nähe?','Die tatsächliche Entfernung zwischen zwei Personen. Sie muss von beiden Personen akzeptiert werden. Vorgegebene Grenzen können durch Vertrauen verschoben werden.','فاصله واقعی بین دو نفر است و باید از طرف هر دو پذیرفته شود. مرزها می‌توانند با اعتماد جابه‌جا شوند.'],
+ ['Was bedeutet emotionale Nähe?','Emotionale Nähe zeigt sich durch Sympathie; häufig kann bereits der erste Eindruck entscheidend sein.','نزدیکی عاطفی با همدلی و علاقه/همدلی متقابل و به‌ویژه Sympathie نشان داده می‌شود؛ برداشت اول می‌تواند مهم باشد.'],
+ ['Was bedeutet körperliche Distanz?','Der Abstand zwischen zwei Personen. Eine sprachliche Form der Distanzierung ist das Siezen; in der Pflege können z. B. Handschuhe eine Distanzierungsform darstellen.','فاصله بین دو نفر است. در زبان، استفاده از «Sie» فاصله ایجاد می‌کند و در پرستاری دستکش نیز می‌تواند نوعی فاصله‌گذاری باشد.'],
+ ['Was bedeutet emotionale Distanz?','Emotionale Distanz wird im Text als Ausdruck von Antipathie beschrieben; häufig kann bereits der erste Eindruck entscheidend sein.','فاصله عاطفی در متن به‌عنوان بیان Antipathie یا بی‌میلی توصیف شده است؛ برداشت اول می‌تواند مهم باشد.'],
+ ['Was ist für Pflegende beim Verhältnis von Nähe und Distanz besonders wichtig?','Pflegende überschreiten berufsbedingt persönliche Grenzen. Deshalb ist eine professionelle Balance zwischen Nähe und Distanz unerlässlich.','پرستار به‌دلیل شغل خود ناچار است از برخی مرزها عبور کند؛ بنابراین حفظ تعادل حرفه‌ای بین نزدیکی و فاصله ضروری است.'],
+ ['Welche Distanzzone reicht nach Hall bis 50 cm?','Intimdistanz.','فاصله صمیمی؛ تا ۵۰ سانتی‌متر.'],
+ ['Welche Distanzzone reicht nach Hall von 50 bis 150 cm?','Persönliche Distanz.','فاصله شخصی؛ از ۵۰ تا ۱۵۰ سانتی‌متر.'],
+ ['Welche Distanzzone reicht nach Hall von 150 bis 360 cm?','Soziale Distanz.','فاصله اجتماعی؛ از ۱۵۰ تا ۳۶۰ سانتی‌متر.'],
+ ['Welche Distanzzone liegt nach Hall über 360 cm?','Öffentliche Distanz.','فاصله عمومی؛ بیش از ۳۶۰ سانتی‌متر.'],
+ ['Was bedeutet emotionale Berührung?','Man kann verbal durch Worte oder seelisch durch ein Ereignis emotional berührt werden, z. B. durch Hochzeit, Geburt oder Todesfall.','فرد می‌تواند با کلمات یا یک رویداد از نظر عاطفی تحت تأثیر قرار گیرد؛ مانند ازدواج، تولد یا مرگ.'],
+ ['Was bedeutet körperliche bzw. taktile Berührung?','Berührung bezeichnet die aktive und passive Berührung des eigenen oder fremden Körpers. Die Intensität reicht von sanfter Berührung bis zum Schlag mit der Faust.','لمس بدنی یا لمسی شامل تماس فعال و غیرفعال با بدن خود یا دیگری است و شدت آن می‌تواند از لمس آرام تا ضربه با مشت متفاوت باشد.'],
+ ['Was prägt, wie Menschen Berührungen ausführen und empfinden?','Frühkindliche Erfahrungen prägen, wie Menschen Berührungen ausführen und vor allem, wie sie diese empfinden.','تجربه‌های دوران کودکی بر نحوه لمس کردن و به‌ویژه بر نحوه احساس کردن لمس اثر می‌گذارند.'],
+ ['Was kann der Muskeltonus des Patienten über sein Befinden zeigen?','Die muskuläre Reaktion kann Ausdruck des Befindens sein. Auch wenn ein Patient versucht, Gefühle nicht zu zeigen, kann eine bestimmte Tonuslage sichtbar werden.','واکنش عضلانی می‌تواند وضعیت فرد را نشان دهد؛ حتی اگر بیمار بخواهد احساس خود را پنهان کند، تونوس عضلانی می‌تواند آن را نشان دهد.'],
+ ['Welche Bedeutung hat taktile Berührung in der Pflege?','Taktile Berührung ist ein Mittel der nonverbalen Kommunikation.','لمس یک وسیله ارتباط غیرکلامی است.'],
+ ['Warum können Berührungen Missverständnisse auslösen?','Wie verbale Sprache können Berührungen unterschiedlich verstanden werden. Zu schnelle und flüchtige Berührungen können verunsichern oder verwirren.','لمس نیز مانند زبان می‌تواند سوءتفاهم ایجاد کند؛ لمس‌های سریع و سطحی ممکن است فرد را مضطرب یا گیج کنند.'],
+ ['Welche besondere Funktion hat die Haut bei Berührung?','Die Haut ist das größte Wahrnehmungsorgan und bildet die körperliche Abgrenzung zur Außenwelt. Sie ermöglicht Kontakt und das Beenden von Kontakt.','پوست بزرگ‌ترین اندام حسی است و مرز بدن با محیط بیرون را تشکیل می‌دهد؛ با آن می‌توان تماس برقرار یا قطع کرد.'],
+ ['Wer kontrolliert grundsätzlich, wer einen Menschen wie berühren darf?','Der Mensch kann grundsätzlich kontrollieren, wer ihn wie berühren darf.','فرد اصولاً می‌تواند کنترل کند چه کسی و چگونه او را لمس کند.'],
+ ['Was ist bei Berührung in der Pflege besonders zu beachten?','Berührung geschieht häufig zweckgebunden zur Verrichtung einer Tätigkeit. Der Patient gibt dabei einen Teil der Kontrolle über die Berührungen ab.','در پرستاری لمس اغلب برای انجام یک کار مشخص انجام می‌شود و بیمار بخشی از کنترل خود بر تماس را واگذار می‌کند.'],
+ ['Was bedeutet die Aussage, dass in der Pflege Grenzen überschritten werden?','Pflegende müssen berufsbedingt körperliche und persönliche Grenzen berühren bzw. überschreiten. Dabei sind die individuellen Grenzen und Tabuzonen des Patienten zu beachten.','پرستار به‌دلیل وظیفه حرفه‌ای ناچار است به مرزهای بدنی و شخصی نزدیک شود؛ اما باید مرزها و مناطق ممنوعه فرد را رعایت کند.']
+ ],questions:[
+ ['Welche Aussage zur professionellen Nähe und Distanz ist richtig?',['Pflegende dürfen persönliche Grenzen immer ignorieren','Eine professionelle Balance zwischen Nähe und Distanz ist unerlässlich','Distanz ist in der Pflege immer verboten'],1],
+ ['Welche Distanzzone reicht nach Hall bis 50 cm?',['Soziale Distanz','Intimdistanz','Öffentliche Distanz'],1],
+ ['Welche Distanzzone reicht von 50 bis 150 cm?',['Persönliche Distanz','Intimdistanz','Öffentliche Distanz'],0],
+ ['Welche Distanzzone reicht von 150 bis 360 cm?',['Intimdistanz','Persönliche Distanz','Soziale Distanz'],2],
+ ['Was bedeutet emotionale Nähe laut Text?',['Ausdruck durch Sympathie','Ausdruck durch Antipathie','Nur körperlicher Kontakt'],0],
+ ['Was ist ein Beispiel für sprachliche Distanzierung?',['Duzen','Siezen','Schweigen'],1],
+ ['Was ist emotionale Berührung?',['Nur eine Berührung mit der Hand','Emotionale Berührung durch Worte oder Ereignisse','Nur ein Schlag'],1],
+ ['Was ist taktile Berührung?',['Aktive und passive Berührung des eigenen oder fremden Körpers','Nur verbale Kommunikation','Nur Blickkontakt'],0],
+ ['Was kann der Muskeltonus des Patienten ausdrücken?',['Sein Befinden','Nur sein Alter','Nur seine Körpergröße'],0],
+ ['Welche Aussage über taktile Berührung ist richtig?',['Sie ist ein Mittel der nonverbalen Kommunikation','Sie kann niemals missverstanden werden','Sie hat keine Bedeutung in der Pflege'],0],
+ ['Was können zu schnelle und flüchtige Berührungen bewirken?',['Sie verunsichern oder verwirren','Sie verbessern immer die Kommunikation','Sie haben keinerlei Wirkung'],0],
+ ['Was ist die Haut laut Text?',['Das größte Wahrnehmungsorgan','Nur eine äußere Hülle ohne Wahrnehmung','Ein ausschließliches Kommunikationsorgan'],0],
+ ['Was gibt der Patient bei pflegerischen Berührungen zum Teil ab?',['Die Kontrolle über die Berührungen','Seine gesamte Selbstständigkeit','Seine Sprache'],0],
+ ['Was ist bei Berührungen besonders wichtig?',['Individuelle Grenzen und Tabuzonen beachten','Immer möglichst schnell berühren','Berührung grundsätzlich vermeiden'],0]
+ ]}
+
+ ,soziologie:{title:'🗣️ Soziologie · Gesprächsführung & Kommunikation',cards:[
+ ['Was untersucht die Soziologie?','Die Soziologie beschäftigt sich mit dem sozialen Zusammenleben von Menschen und mit gesellschaftlichen Beziehungen, Strukturen und Prozessen.','جامعه‌شناسی به زندگی اجتماعی انسان‌ها و روابط، ساختارها و فرایندهای اجتماعی می‌پردازد.'],
+ ['Was bedeutet Sozialisation?','Sozialisation ist der lebenslange Prozess, in dem ein Mensch gesellschaftliche Werte, Normen, Rollen und Handlungsmuster entwickelt und sich mit seiner sozialen Umwelt auseinandersetzt.','جامعه‌پذیری فرایندی مادام‌العمر است که در آن فرد ارزش‌ها، هنجارها، نقش‌ها و الگوهای رفتاری اجتماعی را یاد می‌گیرد و با محیط اجتماعی خود ارتباط پیدا می‌کند.'],
+ ['Welche Prozessphasen der Sozialisation wurden im Unterricht behandelt?','Externalisierung – Objektivierung – Internalisierung.','مراحل: بیرونی‌سازی، عینی‌شدن و درونی‌سازی.'],
+ ['Welche Lebensabschnitte werden bei der Sozialisation unterschieden?','Sozialisation begleitet den Menschen über verschiedene Lebensabschnitte hinweg; häufig werden primäre und sekundäre Sozialisation unterschieden, je nach Modell zusätzlich weitere Phasen.','جامعه‌پذیری در مراحل مختلف زندگی ادامه دارد؛ معمولاً جامعه‌پذیری اولیه و ثانویه و بسته به مدل مراحل دیگر نیز مطرح می‌شود.'],
+ ['Was bedeutet Weltoffenheit?','Der Mensch ist nicht so stark durch feste Instinkte festgelegt wie viele Tiere. Er muss seine Lebenswelt aktiv gestalten, lernen und sich orientieren.','انسان مانند بسیاری از حیوانات به‌طور کامل با غریزه‌های ثابت هدایت نمی‌شود؛ بنابراین باید محیط و شیوه زندگی خود را یاد بگیرد و شکل دهد.'],
+ ['Was bedeutet „Körper-Sein“ und „Körper-Haben“?','Der Mensch ist sein Körper und erlebt sich zugleich als jemand, der einen Körper hat und über ihn verfügen kann.','انسان هم «بدن است» و هم «بدن دارد»؛ یعنی بدن بخشی از وجود اوست و در عین حال آن را از زاویه‌ای به‌عنوان چیزی که دارد تجربه می‌کند.'],
+ ['Was meint Vera F. Birkenbihl mit „Inseln“?','„Inseln“ stehen für subjektive Weltbilder: Jeder Mensch nimmt die Welt aus seiner eigenen Erfahrungs- und Wissenswelt heraus wahr.','«جزیره‌ها» نماد تصویر ذهنی و شخصی هر فرد از جهان هستند؛ هرکس جهان را بر اساس تجربه و دانش خودش می‌بیند.'],
+ ['Wie hängen Vergangenheit, Gegenwart und Zukunft bei Birkenbihls „Inseln“ zusammen?','Vergangene Erfahrungen prägen die Wahrnehmung der Gegenwart und beeinflussen die Erwartungen und Vorstellungen über die Zukunft.','تجربه‌های گذشته بر برداشت ما از زمان حال اثر می‌گذارند و انتظارات ما از آینده را شکل می‌دهند.'],
+ ['Was bedeutet Autopoiesis in der Systemtheorie?','Autopoiesis beschreibt die Selbsterschaffung bzw. Selbsterhaltung eines Systems. Bei sozialen Systemen geschieht dies durch fortlaufende Kommunikation.','اتوپوئیسی یعنی یک سیستم خودش را بازتولید و حفظ می‌کند؛ در سیستم‌های اجتماعی این بازتولید از طریق ارتباطات پیوسته انجام می‌شود.'],
+ ['Was bedeutet „unterschiedlich kodierte Kommunikation“?','Kommunikation kann je nach sozialem System nach unterschiedlichen Codes verarbeitet werden, z. B. gesund/krank oder Recht/Unrecht.','ارتباط در سیستم‌های اجتماعی مختلف می‌تواند بر اساس کدهای متفاوت معنا پیدا کند؛ مثلاً سالم/بیمار یا قانونی/غیرقانونی.'],
+ ['Wie kann man Kommunikation in eigenen Worten erklären?','Kommunikation ist der Austausch bzw. die Vermittlung von Informationen, Bedeutungen und Botschaften zwischen Menschen.','ارتباط یعنی انتقال و تبادل اطلاعات، معنا و پیام بین انسان‌ها.'],
+ ['Wie kann man Interaktion in eigenen Worten erklären?','Interaktion bezeichnet das gegenseitige aufeinander Bezogensein und Beeinflussen von Menschen in ihrem Handeln.','تعامل یعنی افراد در رفتار و عمل خود بر یکدیگر تأثیر می‌گذارند و به رفتار یکدیگر واکنش نشان می‌دهند.'],
+ ['Wie bezeichnet Graumann die kommunikative Beziehung zwischen zwei Menschen?','Im vorliegenden Unterrichtsmaterial wird dafür der Begriff „Ursprungskommunikation“ verwendet.','در جزوه، رابطه ارتباطی بین دو انسان «Ursprungskommunikation» نامیده شده است.'],
+ ['Was ist eine typische Voraussetzung für gelungene Kommunikation?','Verständnis und Akzeptanz, aktives Zuhören, Nachfragen, Offenheit, Respekt und Empathie.','در ارتباط موفق، درک و پذیرش، گوش دادن فعال، سؤال پرسیدن، احترام و همدلی مهم هستند.'],
+ ['Warum ist aktives Zuhören wichtig?','Es zeigt Aufmerksamkeit und hilft, Aussagen und Zusammenhänge besser zu verstehen.','گوش دادن فعال نشان می‌دهد که به طرف مقابل توجه داریم و به فهم بهتر گفته‌های او کمک می‌کند.'],
+ ['Warum sollte man nachfragen?','Nachfragen zeigt Interesse und hilft, Zusammenhänge und die Sichtweise der anderen Person besser nachzuvollziehen.','سؤال پرسیدن نشان‌دهنده علاقه است و کمک می‌کند منظور و دیدگاه طرف مقابل را بهتر بفهمیم.'],
+ ['Was bedeutet Symmetrie in einem Gespräch?','Es sollte möglichst auf gleicher Ebene kommuniziert werden; eine Hierarchie sollte das Gespräch nicht beherrschen.','ارتباط متقارن یعنی افراد تا حد امکان در یک سطح با هم صحبت کنند و سلسله‌مراتب بر گفت‌وگو حاکم نباشد.'],
+ ['Welche Rolle spielt Feedback?','Feedback hilft, Missverständnisse aufzuklären und die eigene Kommunikation für die andere Person verständlicher zu machen.','بازخورد به روشن کردن سوءتفاهم‌ها و بهتر شدن ارتباط کمک می‌کند.'],
+ ['Was bedeutet Authentizität in der Kommunikation?','Authentizität bedeutet Echtheit: Die Person tritt glaubwürdig und nicht künstlich oder verstellt auf.','اصالت و واقعی‌بودن یعنی فرد صادقانه و بدون تظاهر رفتار و صحبت کند.'],
+ ['Welche Bedeutung hat Körpersprache?','Körpersprache gehört zur nonverbalen Kommunikation und kann Aussagen und Gefühle begleiten oder beeinflussen.','زبان بدن بخشی از ارتباط غیرکلامی است و می‌تواند پیام‌ها و احساسات را همراهی یا تحت تأثیر قرار دهد.'],
+ ['Welche Merkmale sprechen für misslungene Kommunikation?','Zum Beispiel Unterbrechen, fehlende Aufmerksamkeit, Respektlosigkeit, aggressives Verhalten, Lächerlichmachen von Problemen, bewusste Falschinformationen, Empathielosigkeit, Arroganz, Egozentrismus oder Monologe.','قطع کردن صحبت، بی‌توجهی، بی‌احترامی، پرخاشگری، مسخره کردن مشکلات، اطلاعات عمداً غلط، بی‌همدلی، تکبر، خودمحوری و تک‌گویی از نشانه‌های ارتباط ناموفق هستند.'],
+ ['Was bedeutet „Agree to Disagree“?','Man akzeptiert, dass unterschiedliche Meinungen bestehen können, ohne dass die andere Person deshalb abgewertet werden muss.','یعنی می‌پذیریم که ممکن است دو نفر نظر متفاوتی داشته باشند، بدون اینکه لازم باشد طرف مقابل را تحقیر کنیم.'],
+ ['Was ist verbale Kommunikation?','Kommunikation über Sprache, insbesondere gesprochene und geschriebene Sprache.','ارتباط کلامی از طریق زبان است؛ به‌ویژه زبان گفتاری و نوشتاری.'],
+ ['Welche Grundformen der verbalen Kommunikation werden im Material genannt?','Gesprochene Sprache und geschriebene Sprache.','زبان گفتاری و زبان نوشتاری.'],
+ ['Was ist nonverbale Kommunikation?','Kommunikation ohne den eigentlichen sprachlichen Inhalt, z. B. über Körpersprache, Mimik, Gestik oder Körperhaltung.','ارتباط غیرکلامی یعنی انتقال پیام بدون محتوای اصلیِ گفتاری؛ مثلاً با زبان بدن، حالت چهره، حرکات و وضعیت بدن.'],
+ ['Welche vier Grundtypen der Kommunikation nach Graumann werden in den Prüfungsfragen verlangt?','Die Prüfungsfrage verlangt vier Grundtypen und eine Unterscheidung nach dem gegenseitigen Einflussgrad. In dem hier vorliegenden Material sind die vier Bezeichnungen jedoch nicht vollständig angegeben; deshalb werden sie im Trainer nicht erfunden.','در سؤال امتحانی چهار نوع اصلی ارتباط و تفاوت آن‌ها بر اساس میزان تأثیر متقابل خواسته شده است، اما نام چهار نوع در متن موجود نیست؛ بنابراین در برنامه حدس زده نمی‌شوند.']
+ ],questions:[
+ ['Was ist das zentrale Arbeitsfeld der Soziologie?',['Das soziale Zusammenleben und gesellschaftliche Beziehungen','Nur die Anatomie des Menschen','Nur biologische Krankheiten'],0],
+ ['Was beschreibt Sozialisation am besten?',['Einen einmaligen Lernvorgang in der Kindheit','Einen lebenslangen Prozess der Auseinandersetzung mit der sozialen Umwelt','Nur medizinische Behandlung'],1],
+ ['Welche Reihenfolge der Prozessphasen wurde im Unterricht genannt?',['Internalisierung – Objektivierung – Externalisierung','Externalisierung – Objektivierung – Internalisierung','Interaktion – Kommunikation – Isolation'],1],
+ ['Was bedeutet Weltoffenheit?',['Der Mensch ist vollständig durch Instinkte festgelegt','Der Mensch muss seine Lebenswelt aktiv gestalten und sich orientieren','Der Mensch kann nichts lernen'],1],
+ ['Was bedeutet „Körper-Sein und Körper-Haben“?',['Der Mensch hat überhaupt keinen Bezug zu seinem Körper','Der Mensch ist sein Körper und erlebt zugleich, einen Körper zu haben','Nur die Kleidung gehört zum Körper'],1],
+ ['Was meint Birkenbihls Bild der „Inseln“?',['Objektive Weltbilder, die für alle gleich sind','Subjektive Weltbilder aus individueller Erfahrung und Wissen','Nur geografische Inseln'],1],
+ ['Wie wirken Vergangenheit, Gegenwart und Zukunft im Insel-Modell zusammen?',['Die Vergangenheit spielt keine Rolle','Vergangenheit prägt Gegenwartswahrnehmung und Zukunftserwartungen','Nur die Zukunft bestimmt die Gegenwart'],1],
+ ['Was bedeutet Autopoiesis?',['Ein System erhält und reproduziert sich selbst','Ein System wird von außen vollständig gesteuert','Eine Form der Körperpflege'],0],
+ ['Was bedeutet Kommunikation in eigenen Worten?',['Austausch und Vermittlung von Informationen und Bedeutungen','Nur Schweigen','Nur Körperbewegung'],0],
+ ['Was bedeutet Interaktion?',['Menschen beeinflussen sich in ihrem Handeln gegenseitig','Menschen handeln immer völlig unabhängig','Nur schriftliche Kommunikation'],0],
+ ['Welche Begriffe gehören zu gelungener Kommunikation?',['Aktives Zuhören, Respekt, Empathie und Nachfragen','Unterbrechen, Arroganz und Ablenkung','Bewusstes Missverstehen und Lächerlichmachen'],0],
+ ['Was bedeutet Symmetrie im Gespräch?',['Eine Person darf immer bestimmen','Kommunikation möglichst auf gleicher Ebene','Keine Person darf sprechen'],1],
+ ['Was gehört zur verbalen Kommunikation?',['Gesprochene und geschriebene Sprache','Nur Mimik','Nur Körperhaltung'],0],
+ ['Was ist ein typisches Merkmal misslungener Kommunikation?',['Aufmerksam zuhören','Feedback geben','Den Gesprächspartner ständig unterbrechen'],2],
+ ['Was bedeutet „Agree to Disagree“?',['Unterschiedliche Meinungen können akzeptiert werden','Jede Diskussion muss gewonnen werden','Andere Meinungen müssen lächerlich gemacht werden'],0],
+ ['Was ist bei der Frage nach Graumanns vier Grundtypen wichtig?',['Die vier Typen dürfen aus dem vorliegenden Material frei erfunden werden','Sie sollen nach dem gegenseitigen Einflussgrad unterschieden werden; die konkreten vier Bezeichnungen fehlen hier','Es gibt nur einen Kommunikationstyp'],1]
+ ]}
 };
-
-
-
-/* =========================================================
-   VARIABLEN
-========================================================= */
-
-let current='';
-
-let index=0;
-
-let score=0;
-
-let exam=false;
-
-let answered=false;
-
-
-
-/* =========================================================
-   HILFSFUNKTION
-========================================================= */
-
-function $(id){
-
-  return document.getElementById(id);
-
-}
-
-
-
-/* =========================================================
-   STARTSEITE
-========================================================= */
-
+let current='';let index=0;let score=0;let exam=false;let answered=false;
+function $(id){return document.getElementById(id)}
 function init(){
-
-  $('topics').innerHTML=
-
-    Object.entries(topics)
-
-    .map(([key,t])=>`
-
-      <div
-        class="card"
-        onclick="openTopic('${key}')"
-      >
-
-        ${t.title}
-
-        <small>
-
-          ${t.cards.length}
-          Lernkarten ·
-
-          ${t.questions.length}
-          Fragen
-
-        </small>
-
-      </div>
-
-    `)
-
-    .join('');
-
+ $('topics').innerHTML=Object.entries(topics).map(([key,t])=>`<div class="card" onclick="openTopic('${key}')">${t.title}<small>${t.cards.length} Lernkarten · ${t.questions.length} Fragen</small></div>`).join('');
 }
-
-
-
-/* =========================================================
-   THEMA ÖFFNEN
-========================================================= */
-
-function openTopic(key){
-
-  current=key;
-
-  $('home')
-    .classList
-    .add('hidden');
-
-  $('menu')
-    .classList
-    .remove('hidden');
-
-  $('topicTitle')
-    .textContent=
-    topics[key].title;
-
-  learn();
-
-}
-
-
-
-/* =========================================================
-   ZURÜCK
-========================================================= */
-
-function goHome(){
-
-  $('menu')
-    .classList
-    .add('hidden');
-
-  $('home')
-    .classList
-    .remove('hidden');
-
-  $('content')
-    .innerHTML='';
-
-}
-
-
-
-/* =========================================================
-   LERNEN
-========================================================= */
-
-function learn(){
-
-  let t=topics[current];
-
-  let html=`
-
-    <div class="panel">
-
-      <h3>📖 Lernübersicht</h3>
-
-      <p class="muted">
-
-        Deutsch lernen +
-        فارسی توضیح فارسی
-
-      </p>
-
-  `;
-
-
-  t.cards.forEach((c,i)=>{
-
-    html+=`
-
-      <article
-        class="learning-card"
-      >
-
-        <div class="tag">
-
-          Karte ${i+1}
-
-        </div>
-
-        <div class="tag">
-
-          Deutsch
-
-        </div>
-
-        <h3 class="german">
-
-          ${c[0]}
-
-        </h3>
-
-        <p class="german">
-
-          ${c[1]}
-
-        </p>
-
-        <div class="tag">
-
-          فارسی
-
-        </div>
-
-        <p class="persian">
-
-          ${c[2]}
-
-        </p>
-
-      </article>
-
-    `;
-
-  });
-
-
-  html+=`
-
-    </div>
-
-  `;
-
-
-  $('content')
-    .innerHTML=html;
-
-}
-
-
-
-/* =========================================================
-   LERNKARTEN
-========================================================= */
-
-function flashcards(){
-
-  index=0;
-
-  renderFlash();
-
-}
-
-
-function renderFlash(){
-
-  let c=
-    topics[current]
-    .cards[index];
-
-
-  $('content').innerHTML=`
-
-    <div class="panel">
-
-      <div class="muted">
-
-        Karte ${index+1}
-        von
-        ${topics[current].cards.length}
-
-      </div>
-
-
-      <div
-        id="flashText"
-        class="flash"
-      >
-
-        ${c[0]}
-
-      </div>
-
-
-      <div class="toolbar">
-
-        <button
-          onclick="showFlashAnswer()"
-        >
-
-          Antwort zeigen
-
-        </button>
-
-
-        <button
-          class="secondary"
-          onclick="nextFlash()"
-        >
-
-          Nächste →
-
-        </button>
-
-      </div>
-
-    </div>
-
-  `;
-
-}
-
-
-function showFlashAnswer(){
-
-  let c=
-    topics[current]
-    .cards[index];
-
-
-  $('flashText').innerHTML=`
-
-    <div>
-
-      <b>
-
-        ${c[1]}
-
-      </b>
-
-      <hr>
-
-      <span class="muted">
-
-        ${c[2]}
-
-      </span>
-
-    </div>
-
-  `;
-
-}
-
-
-function nextFlash(){
-
-  index=
-
-    (index+1)
-    %
-    topics[current]
-    .cards.length;
-
-  renderFlash();
-
-}
-
-
-
-/* =========================================================
-   QUIZ
-========================================================= */
-
-function quiz(isExam){
-
-  exam=isExam;
-
-  index=0;
-
-  score=0;
-
-  answered=false;
-
-  renderQuestion();
-
-}
-
-
-
-/* =========================================================
-   FRAGE ANZEIGEN
-========================================================= */
-
-function renderQuestion(){
-
-  let q=
-    topics[current]
-    .questions[index];
-
-
-  $('content').innerHTML=`
-
-    <div class="panel">
-
-      <div class="muted">
-
-        ${exam
-          ? '🎯 Prüfung'
-          : '🧠 Übung'
-        }
-
-        ·
-
-        Frage ${index+1}
-        von
-        ${topics[current]
-          .questions.length}
-
-      </div>
-
-
-      <h3>
-
-        ${q[0]}
-
-      </h3>
-
-
-      ${q[1]
-
-        .map((o,i)=>`
-
-          <button
-            class="option"
-            onclick="answer(${i})"
-          >
-
-            ${String
-              .fromCharCode(65+i)}.
-            ${o}
-
-          </button>
-
-        `)
-
-        .join('')
-
-      }
-
-
-      <div id="feedback"></div>
-
-    </div>
-
-  `;
-
-}
-
-
-
-/* =========================================================
-   ANTWORT
-========================================================= */
-
-function answer(choice){
-
-  if(answered)
-    return;
-
-  answered=true;
-
-
-  let q=
-    topics[current]
-    .questions[index];
-
-
-  let ok=
-    choice===q[2];
-
-
-  if(ok)
-    score++;
-
-
-  $('feedback').innerHTML=`
-
-    <div
-      class="${ok
-        ? 'success'
-        : 'warning'}"
-    >
-
-      <p class="result">
-
-        ${ok
-          ? '✅ Richtig!'
-          : '❌ Noch nicht richtig.'
-        }
-
-      </p>
-
-
-      <p>
-
-        <b>
-          Richtige Antwort:
-        </b>
-
-        ${q[1][q[2]]}
-
-      </p>
-
-
-      <p>
-
-        ${ok
-
-          ? 'Sehr gut! 👍'
-
-          : 'Diese Antwort noch einmal lernen und später wiederholen.'
-
-        }
-
-      </p>
-
-
-      <button
-        onclick="nextQuestion()"
-      >
-
-        ${
-
-          index+1 ===
-          topics[current]
-          .questions.length
-
-          ? 'Ergebnis'
-
-          : 'Weiter →'
-
-        }
-
-      </button>
-
-    </div>
-
-  `;
-
-}
-
-
-
-/* =========================================================
-   NÄCHSTE FRAGE
-========================================================= */
-
-function nextQuestion(){
-
-  if(
-
-    index+1 ===
-    topics[current]
-    .questions.length
-
-  ){
-
-    let total=
-      topics[current]
-      .questions.length;
-
-
-    let percentage=
-      Math.round(
-        (score/total)*100
-      );
-
-
-    $('content').innerHTML=`
-
-      <div class="panel">
-
-        <h3>
-
-          🎉 Ergebnis
-
-        </h3>
-
-
-        <p class="result">
-
-          ${score}
-          von
-          ${total}
-          richtig
-
-        </p>
-
-
-        <p>
-
-          Ergebnis:
-
-          <b>
-
-            ${percentage} %
-
-          </b>
-
-        </p>
-
-
-        <div class="toolbar">
-
-          <button
-            onclick="quiz(${exam})"
-          >
-
-            🔄 Nochmal
-
-          </button>
-
-
-          <button
-            class="secondary"
-            onclick="learn()"
-          >
-
-            📖 Lernübersicht
-
-          </button>
-
-        </div>
-
-      </div>
-
-    `;
-
-  }
-
-  else{
-
-    index++;
-
-    answered=false;
-
-    renderQuestion();
-
-  }
-
-}
-
-
-
-/* =========================================================
-   PROGRAMM START
-========================================================= */
+function openTopic(key){current=key;$('home').classList.add('hidden');$('menu').classList.remove('hidden');$('topicTitle').textContent=topics[key].title;learn()}
+function goHome(){$('menu').classList.add('hidden');$('home').classList.remove('hidden');$('content').innerHTML=''}
+function learn(){let t=topics[current];$('content').innerHTML=`<div class="panel"><h3>📖 Lernübersicht</h3>${t.cards.map(c=>`<article style="margin:18px 0"><div class="tag">Deutsch</div><h3>${c[0]}</h3><p>${c[1]}</p><div class="tag">فارسی</div><p class="muted">${c[2]}</p></article>`).join('')}</div>`}
+function flashcards(){index=0;renderFlash()}
+function renderFlash(){let c=topics[current].cards[index];$('content').innerHTML=`<div class="panel"><div class="muted">Karte ${index+1} von ${topics[current].cards.length}</div><div id="flashText" class="flash">${c[0]}</div><div class="toolbar"><button onclick="showFlashAnswer()">Antwort zeigen</button><button class="secondary" onclick="nextFlash()">Nächste →</button></div></div>`}
+function showFlashAnswer(){let c=topics[current].cards[index];$('flashText').innerHTML=`<div><b>${c[1]}</b><hr><span class="muted">${c[2]}</span></div>`}
+function nextFlash(){index=(index+1)%topics[current].cards.length;renderFlash()}
+function quiz(isExam){exam=isExam;index=0;score=0;answered=false;renderQuestion()}
+function renderQuestion(){let q=topics[current].questions[index];$('content').innerHTML=`<div class="panel"><div class="muted">${exam?'Prüfung':'Übung'} · Frage ${index+1} von ${topics[current].questions.length}</div><h3>${q[0]}</h3>${q[1].map((o,i)=>`<button class="option" onclick="answer(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}<div id="feedback"></div></div>`}
+function answer(choice){if(answered)return;answered=true;let q=topics[current].questions[index];let ok=choice===q[2];if(ok)score++;$('feedback').innerHTML=`<p class="result" style="color:${ok?'#16803c':'#b42318'}">${ok?'✅ Richtig!':'❌ Noch nicht richtig.'}</p><p>${q[1][q[2]]}</p><p class="muted">${topics[current].cards.find(c=>c[0].toLowerCase().includes(q[0].split(' ').slice(0,3).join(' ').toLowerCase()))?.[2]||'Merke dir die Begründung und wiederhole die Frage später.'}</p><button onclick="nextQuestion()">${index+1===topics[current].questions.length?'Ergebnis':'Weiter →'}</button>`}
+function nextQuestion(){if(index+1===topics[current].questions.length){$('content').innerHTML=`<div class="panel"><h3>🎉 Ergebnis</h3><p class="result">${score} von ${topics[current].questions.length} richtig</p><button onclick="quiz(${exam})">Nochmal</button><button class="secondary" onclick="learn()">Lernübersicht</button></div>`}else{index++;answered=false;renderQuestion()}}
+/* ===== Added question banks + app upgrades ===== */
+const heartExtraCards = [
+ ['Wo liegt das Herz?','Das Herz liegt im Mediastinum zwischen den beiden Lungen, hinter dem Sternum und oberhalb des Zwerchfells.','قلب در مدیاستن بین دو ریه، پشت جناغ و بالای دیافراگم قرار دارد.'],
+ ['Wie heißen die vier Hohlräume des Herzens auf Latein?','Atrium dextrum, Ventriculus dexter, Atrium sinistrum und Ventriculus sinister.','دهلیز راست، بطن راست، دهلیز چپ و بطن چپ.'],
+ ['Welche Klappe liegt zwischen Atrium dextrum und Ventriculus dexter?','Trikuspidalklappe (Valva tricuspidalis).','دریچه سه‌لتی.'],
+ ['Welche Klappe liegt zwischen Atrium sinistrum und Ventriculus sinister?','Mitralklappe (Valva mitralis).','دریچه میترال.'],
+ ['Welche Gefäße bringen Blut zum rechten Atrium?','Vena cava superior und Vena cava inferior.','ورید اجوف فوقانی و تحتانی.'],
+ ['Welches Gefäß führt Blut aus dem rechten Ventrikel zur Lunge?','Die Lungenarterie (Truncus pulmonalis).','شریان ریوی.'],
+ ['Welche Gefäße bringen Blut aus der Lunge zum linken Atrium?','Die vier Lungenvenen (Venae pulmonales).','وریدهای ریوی.'],
+ ['Ist das Blut in den Lungenvenen sauerstoffreich oder sauerstoffarm?','Sauerstoffreich.','خون وریدهای ریوی اکسیژن‌دار است.'],
+ ['Ist die Lungenarterie eine Arterie oder Vene?','Eine Arterie; sie führt trotz sauerstoffarmem Blut vom Herzen weg zur Lunge.','شریان است؛ با وجود کم‌اکسیژن بودن خون، خون را از قلب دور می‌کند.'],
+ ['Durch welches große Gefäß gelangt Blut aus dem linken Ventrikel in den Körperkreislauf?','Durch die Aorta.','از طریق آئورت.'],
+ ['Wie wird das Herz selbst mit Blut versorgt?','Über die Herzkranzgefäße (Koronararterien).','توسط عروق کرونر یا عروق تغذیه‌کننده قلب.'],
+ ['Welche wichtigen Herzkranzgefäße werden im Unterricht genannt?','RIVA und RCX.','دو رگ مهم: RIVA و RCX.'],
+ ['Was ist die Besonderheit des Klappensystems?','Die Herzklappen sorgen für einen gerichteten Blutfluss und verhindern den Rückstrom.','دریچه‌ها جریان یک‌طرفه خون را حفظ کرده و از برگشت خون جلوگیری می‌کنند.'],
+ ['Welche zwei Klappenarten gibt es?','Segelklappen (AV-Klappen) und Taschenklappen.','دریچه‌های دهلیزی‌بطنی و دریچه‌های هلالی/کیسه‌ای.'],
+ ['Welche Klappen sind Segelklappen?','Trikuspidalklappe und Mitralklappe.','سه‌لتی و میترال.'],
+ ['Welche Klappen sind Taschenklappen?','Pulmonalklappe und Aortenklappe.','ریوی و آئورتی.'],
+ ['Welche der vier Schichten ist die dickste?','Das Myokard, also die Herzmuskelschicht.','میوکارد یا لایه عضلانی قلب ضخیم‌ترین است.'],
+ ['Welche vier Schichten werden in unserem Unterricht zusammengefasst?','Endokard, Myokard, Epikard und Perikard.','اندوکارد، میوکارد، اپیکارد و پریکارد.'],
+ ['Wozu dient das Reizleitungssystem?','Es erzeugt und leitet elektrische Erregungen, damit sich der Herzmuskel koordiniert zusammenzieht.','تحریک الکتریکی را ایجاد و منتقل می‌کند تا عضله قلب هماهنگ منقبض شود.'],
+ ['Wie verläuft die Erregungsausbreitung grundsätzlich?','Sinusknoten → Vorhöfe → AV-Knoten → His-Bündel → Tawara-Schenkel → Purkinje-Fasern.','گره سینوسی → دهلیزها → گره AV → دسته هیس → شاخه‌های تاوارا → فیبرهای پورکینژه.'],
+ ['Was passiert bei einer Kontraktion des Herzens?','Der Herzmuskel zieht sich zusammen und pumpt Blut aus den Kammern in Lungen- bzw. Körperkreislauf.','عضله قلب منقبض می‌شود و خون را از بطن‌ها به گردش ریوی یا سیستمیک می‌راند.'],
+ ['Was ist die Systole?','Die Kontraktions- bzw. Auswurfphase des Herzens.','مرحله انقباض و پمپاژ قلب.'],
+ ['Was ist die Diastole?','Die Erschlaffungs- und Füllungsphase des Herzens.','مرحله استراحت و پر شدن قلب.'],
+ ['Was passiert in der Anspannungsphase der Systole?','Die Kammern beginnen sich anzuspannen; die AV-Klappen schließen.','بطن‌ها منقبض شدن را آغاز می‌کنند و دریچه‌های AV بسته می‌شوند.'],
+ ['Was passiert in der Austreibungsphase?','Die Taschenklappen öffnen und Blut wird aus den Kammern in Aorta und Truncus pulmonalis ausgeworfen.','دریچه‌های هلالی باز می‌شوند و خون به آئورت و تنه ریوی رانده می‌شود.'],
+ ['Was folgt nach der Systole?','Die Diastole mit Entspannung und Füllung.','دیاستول، یعنی استراحت و پر شدن.']
+];
+const heartExtraQuestions = [
+ ['Wo liegt das Herz?',['Im Mediastinum zwischen den Lungen','In der Bauchhöhle','Im kleinen Becken'],0],
+ ['Welche vier Hohlräume gehören zum Herzen?',['Atrium dextrum, Ventriculus dexter, Atrium sinistrum, Ventriculus sinister','Nur zwei Vorhöfe','Nur ein Vorhof und drei Kammern'],0],
+ ['Welche Gefäße führen Blut zum rechten Atrium?',['Vena cava superior und inferior','Venae pulmonales','Aorta und RIVA'],0],
+ ['Wohin pumpt die rechte Herzhälfte?',['Zur Lunge','Direkt zur Aorta','In den linken Vorhof'],0],
+ ['Wie ist das Blut im rechten Herzen?',['Sauerstoffarm','Sauerstoffreich','Immer gemischt'],0],
+ ['Welche Klappe liegt zwischen Atrium sinistrum und Ventriculus sinister?',['Mitralklappe','Trikuspidalklappe','Pulmonalklappe'],0],
+ ['Von welchen Gefäßen nimmt die linke Herzseite das Blut auf?',['Lungenvenen','Hohlvenen','Aorta'],0],
+ ['Wie ist das Blut in den Lungenvenen?',['Sauerstoffreich','Sauerstoffarm','Immer ohne Sauerstoff'],0],
+ ['Sind Lungenvenen Arterien oder Venen?',['Venen','Arterien','Kapillaren'],0],
+ ['Durch welches Gefäß wird Blut in den Körperkreislauf gepumpt?',['Aorta','Truncus pulmonalis','Vena cava'],0],
+ ['Welche Gefäße versorgen den Herzmuskel?',['Herzkranzgefäße','Hohlvenen','Lungenvenen'],0],
+ ['Welche zwei Herzkranzgefäße werden im Unterricht besonders genannt?',['RIVA und RCX','Aorta und Vena cava','Trikuspidal- und Mitralklappe'],0],
+ ['Was ist die Hauptaufgabe der Herzklappen?',['Gerichteten Blutfluss sichern und Rückstrom verhindern','Sauerstoff herstellen','Blutdruck messen'],0],
+ ['Welche zwei Klappenarten gibt es?',['Segelklappen und Taschenklappen','Arterien und Venen','Kapillaren und Venolen'],0],
+ ['Welche Klappen sind Segelklappen?',['Trikuspidal- und Mitralklappe','Aorten- und Pulmonalklappe','Nur die Aortenklappe'],0],
+ ['Welche Klappen sind Taschenklappen?',['Aorten- und Pulmonalklappe','Trikuspidal- und Mitralklappe','Nur die Mitralklappe'],0],
+ ['Welche der vier im Unterricht behandelten Schichten ist die dickste?',['Myokard','Endokard','Epikard'],0],
+ ['Welche vier Schichten werden im Unterricht zusammengefasst?',['Endokard, Myokard, Epikard, Perikard','Aorta, Vena cava, RIVA, RCX','Atrium, Ventrikel, Aorta, Lunge'],0],
+ ['Wozu dient das Reizleitungssystem?',['Zur koordinierten elektrischen Erregung des Herzens','Zur Blutgerinnung','Zur Sauerstoffaufnahme in der Lunge'],0],
+ ['Welche Reihenfolge der Reizleitung ist richtig?',['Sinusknoten → Vorhöfe → AV-Knoten → His-Bündel → Tawara-Schenkel → Purkinje-Fasern','AV-Knoten → Aorta → Sinusknoten','Purkinje → Sinusknoten → Lunge'],0],
+ ['Was bedeutet Systole?',['Kontraktions- und Auswurfphase','Erschlaffungs- und Füllungsphase','Atemphase'],0],
+ ['Was bedeutet Diastole?',['Erschlaffungs- und Füllungsphase','Kontraktionsphase','Nur die Ausatmung'],0],
+ ['Was geschieht in der Anspannungsphase?',['Die Kammern spannen an und die AV-Klappen schließen','Die Taschenklappen bleiben dauerhaft offen','Die Lungenvenen schließen'],0],
+ ['Was geschieht in der Austreibungsphase?',['Die Taschenklappen öffnen und Blut wird ausgeworfen','Alle Klappen sind offen','Nur die AV-Klappen öffnen'],0],
+ ['Was folgt auf die Systole?',['Diastole','Eine zweite Systole ohne Füllung','Nur die Inspiration'],0]
+];
+topics.herz.cards.push(...heartExtraCards);
+topics.herz.questions.push(...heartExtraQuestions);
+
+const sociologyExtraQuestions = [
+ ['Welche beiden Kommunikationsarten werden unterschieden?',['Verbal und nonverbal','Arteriell und venös','Systolisch und diastolisch'],0],
+ ['Was gehört zur verbalen Kommunikation?',['Gesprochene und geschriebene Sprache','Nur Mimik','Nur Körperhaltung'],0],
+ ['Was gehört zur nonverbalen Kommunikation?',['Mimik, Gestik, Blickkontakt und Körperhaltung','Nur geschriebene Sprache','Nur Fachbegriffe'],0],
+ ['Was bedeutet Paralinguistik?',['Begleitende stimmliche Merkmale wie Lautstärke, Tonfall, Sprechtempo und Pausen','Nur Körpersprache','Nur Schrift'],0],
+ ['Wer formulierte die fünf Axiome der zwischenmenschlichen Kommunikation?',['Paul Watzlawick','Sigmund Freud','Claude Shannon'],0],
+ ['Was bedeutet „Man kann nicht nicht kommunizieren“?',['Auch Verhalten und Schweigen können als Kommunikation wirken','Nur gesprochene Sprache ist Kommunikation','Kommunikation ist nur schriftlich möglich'],0],
+ ['Was ist der Inhaltsaspekt einer Nachricht?',['Die sachliche Information bzw. worüber gesprochen wird','Nur die Beziehung','Nur die Lautstärke'],0],
+ ['Was ist der Beziehungsaspekt?',['Wie die Beteiligten zueinander stehen und wie die Nachricht gemeint ist','Nur der Sachinhalt','Nur die Grammatik'],0],
+ ['Was bedeutet Double-Bind?',['Widersprüchliche Botschaften bzw. Anforderungen, aus denen der Empfänger kaum widerspruchsfrei herauskommt','Eine eindeutige Botschaft','Nur eine schriftliche Nachricht'],0],
+ ['Was ist Metakommunikation?',['Kommunikation über die Kommunikation','Kommunikation ohne Empfänger','Nur nonverbale Kommunikation'],0],
+ ['Welches Kommunikationsmodell wird mit 1948 und drei Elementen verbunden?',['Shannon/Weaver: Sender – Nachricht – Empfänger','Freud: Es – Ich – Über-Ich','Hall: vier Distanzzonen'],0],
+ ['Welche vier Aspekte gehören zum Vier-Seiten-Modell nach Fittkau/Schulz von Thun?',['Sachinhalt, Selbstoffenbarung, Beziehung, Appell','Systole, Diastole, Puls, Blutdruck','Mimik, Gestik, Abstand, Haut'],0],
+ ['Wie kann ein Absender erfahren, wie eine Nachricht angekommen ist?',['Rückfrage, Reaktion/Beobachtung und Feedback','Nur durch Schweigen','Nur durch schriftliche Prüfung'],0],
+ ['Welche drei Ich-Zustände beschreibt die Transaktionsanalyse nach Berne?',['Eltern-Ich, Erwachsenen-Ich, Kind-Ich','Id, Ego, Superego','Sender, Kanal, Empfänger'],0],
+ ['Was ist eine komplementäre Transaktion?',['Die Reaktion passt zur erwarteten Ich-Zustandsbeziehung','Zwei Personen antworten immer widersprüchlich','Niemand antwortet'],0],
+ ['Was ist eine gekreuzte Transaktion?',['Die Reaktion kommt aus einem anderen Ich-Zustand als erwartet und kann Kommunikation stören','Die Reaktion ist immer passend','Es findet kein Gespräch statt'],0],
+ ['Was ist der Unterschied zwischen allgemeiner und sozialer Wahrnehmung?',['Soziale Wahrnehmung richtet sich auf Personen und soziale Situationen','Es gibt keinen Unterschied','Allgemeine Wahrnehmung betrifft nur Krankheiten'],0],
+ ['Welche Faktoren beeinflussen soziale Wahrnehmung?',['Erfahrungen, Erwartungen, Einstellungen, Gefühle, Vorwissen und Situation','Nur Körpergröße','Nur Wetter'],0],
+ ['Was zeigte das Bruner-Goodman-Experiment von 1947?',['Wahrnehmung kann durch subjektive Bedeutung bzw. Wert beeinflusst werden','Wahrnehmung ist immer objektiv','Nur Farben beeinflussen Menschen'],0],
+ ['Was kennzeichnet den ersten Eindruck?',['Er entsteht schnell und kann spätere Wahrnehmung beeinflussen','Er ist immer objektiv','Er kann nie entstehen'],0],
+ ['Was ist eine Meinung?',['Eine persönliche Auffassung oder Ansicht','Eine zwingende Tatsache','Eine Diagnose'],0],
+ ['Was ist eine Einstellung?',['Eine relativ stabile positive oder negative Haltung gegenüber einem Gegenstand, einer Person oder Situation','Nur ein spontaner Reflex','Nur eine Körperhaltung'],0],
+ ['Welche drei Aspekte einer Einstellung werden klassisch unterschieden?',['Kognitiv, affektiv, konativ/verhaltensbezogen','Systolisch, diastolisch, respiratorisch','Verbal, arteriell, venös'],0],
+ ['Was ist ein Stereotyp?',['Eine vereinfachte, verallgemeinerte Vorstellung über eine Gruppe oder Person','Eine individuelle medizinische Diagnose','Nur eine einmalige Beobachtung'],0],
+ ['Was ist ein Vorurteil?',['Eine vorgefasste, nicht ausreichend am Einzelfall geprüfte Bewertung','Eine neutrale Beschreibung','Nur eine erste Beobachtung ohne Bewertung'],0],
+ ['Was unterscheidet Generalisierung und Vorurteil?',['Ein Vorurteil enthält zusätzlich eine wertende Beurteilung','Generalisierung und Vorurteil sind immer identisch','Generalisierung ist immer positiv'],0],
+ ['Welche Funktion können Vorurteile haben?',['Vereinfachung und Orientierung, aber auch Risiko für Ausgrenzung und Diskriminierung','Sie verhindern jede Wahrnehmung','Sie ersetzen medizinische Diagnostik'],0],
+ ['Was ist eine selbsterfüllende Prophezeiung?',['Eine Erwartung beeinflusst Verhalten so, dass die erwartete Entwicklung wahrscheinlicher wird','Eine zufällige Messung','Eine medizinische Behandlung'],0],
+ ['Mit welcher Studie wird die selbsterfüllende Prophezeiung häufig verbunden?',['Rosenthal und Jacobson / Pygmalion-Effekt','Bruner und Goodman zur Herzfrequenz','Hall zur Systole'],0],
+ ['Welche drei Instanzen gehören zu Freuds Persönlichkeitsmodell?',['Es, Ich, Über-Ich','Eltern, Erwachsener, Kind','Sender, Nachricht, Empfänger'],0],
+ ['Welche Abwehrmechanismen gehören zu Freud?',['Verdrängung, Projektion, Rationalisierung, Regression, Sublimierung','Systole, Diastole, Füllung, Auswurf, Pause','Mimik, Gestik, Blick, Abstand, Stimme'],0],
+ ['Welche psychosexuellen Entwicklungsphasen nennt Freud?',['Oral, anal, phallisch, Latenz, genital','Systole, Diastole, AV, Sinus, EKG','Primär, sekundär, tertiär, quartär, final'],0]
+];
+topics.soziologie.questions.push(...sociologyExtraQuestions);
+
+const bodyExtraCards = [
+ ['Welche Grundregeln gelten vor der Körperpflege?','Informationen sammeln, Wünsche und Ressourcen berücksichtigen, Materialien vorbereiten, Fenster schließen und Intimsphäre schützen.','اطلاعات، توانایی‌ها و خواسته‌های بیمار را بررسی کن، وسایل آماده و حریم خصوصی را حفظ کن.'],
+ ['Was ist bei der Ganzkörperwaschung im Bett wichtig?','Nur die gerade zu waschenden Körperbereiche entkleiden, Ressourcen fördern und rückenschonend arbeiten.','فقط بخش در حال شست‌وشو را برهنه کن، استقلال بیمار را تقویت و اصول ارگونومی را رعایت کن.'],
+ ['Was ist das Ziel einer aktivierenden Pflege?','Den Patienten in seiner Selbstpflege und seinen vorhandenen Ressourcen unterstützen.','بیمار را در خودمراقبتی و استفاده از توانایی‌هایش حمایت کردن.'],
+ ['Was ist bei der Mundschleimhaut zu beobachten?','Beläge, Färbung, Borken, Aphthen, Risse, Blutungen, Druckstellen und trockene oder rissige Lippen.','پلاک/پوشش، رنگ، دلمه، آفت، ترک، خونریزی، نقاط فشار و خشکی لب‌ها بررسی شوند.'],
+ ['Wie wird die Augenpflege bei Bewusstseinsbeeinträchtigung durchgeführt?','Mit 0,9 % NaCl und weichen sterilen Kompressen von außen nach innen.','با سرم نمکی ۰٫۹ درصد و کمپرس نرم استریل از بیرون به داخل.'],
+ ['Wie wird die Nasenpflege bei beatmeten Patienten durchgeführt?','Mit 0,9 % NaCl reinigen und anfeuchten, bei Bedarf Nasensalbe anwenden.','با سرم ۰٫۹ درصد تمیز و مرطوب و در صورت نیاز با پماد بینی چرب شود.'],
+ ['Was ist bei der Haarpflege vorgesehen?','Tägliches Kämmen/Stylen und regelmäßiges Waschen, etwa ein- bis zweimal pro Woche.','شانه کردن روزانه و شست‌وشوی منظم، حدود یک تا دو بار در هفته.'],
+ ['Was ist bei der Nagelpflege zu beachten?','Fingernägel rund, Zehennägel gerade schneiden und Haut dabei beobachten.','ناخن دست گرد و ناخن پا صاف کوتاه شود و پوست بررسی شود.'],
+ ['Was ist bei der Nassrasur und Antikoagulanzien zu beachten?','Wegen der Blutungsgefahr ist die Nassrasur bei Antikoagulanzientherapie kontraindiziert.','به دلیل خطر خونریزی، اصلاح با تیغ در درمان ضدانعقادی ممنوع/نامناسب است.'],
+ ['Was bedeutet Mazeration?','Aufweichen und Schädigung der Haut durch anhaltende Feuchtigkeit.','نرم و آسیب‌پذیر شدن پوست به علت رطوبت طولانی.']
+];
+topics.koerperpflege.cards.push(...bodyExtraCards);
+const bodyExtraQuestions=[
+ ['Welche Maßnahme gehört zu den Grundregeln der Körperpflege?',['Intimsphäre schützen','Patienten nie informieren','Alle Körperteile gleichzeitig entkleiden'],0],
+ ['Was ist ein Ziel aktivierender Pflege?',['Selbstpflege und Ressourcen unterstützen','Alle Tätigkeiten vollständig abnehmen','Ressourcen ignorieren'],0],
+ ['Was wird bei der Mundpflege beobachtet?',['Beläge, Farbe, Intaktheit und Schmerzen','Nur Körpergewicht','Nur Blutdruck'],0],
+ ['Wie wird das Auge bei sedierten Patienten gepflegt?',['0,9 % NaCl und sterile Kompresse von außen nach innen','Wattestäbchen','Trockene Bürste'],0],
+ ['Was gilt bei der Nasenpflege beatmeter Patienten?',['0,9 % NaCl zur Reinigung/Befeuchtung, ggf. Nasensalbe','Wattestäbchen tief einführen','Alkohol in die Nase geben'],0],
+ ['Wie oft wird Haarewaschen im Material ungefähr genannt?',['1–2-mal pro Woche','Mehrmals täglich immer','Einmal im Jahr'],0],
+ ['Wie werden Fingernägel geschnitten?',['Rund','Gerade','Gar nicht'],0],
+ ['Was bedeutet Mazeration?',['Aufweichen und Schädigung der Haut durch Feuchtigkeit','Blutdruckanstieg','Trocknung der Haut'],0]
+];
+topics.koerperpflege.questions.push(...bodyExtraQuestions);
+
+function qText(q){return Array.isArray(q)?q[0]:q.q}
+function qOpts(q){return Array.isArray(q)?q[1]:q.o.map(x=>x[0])}
+function qCorrect(q){return Array.isArray(q)?q[2]:q.c}
+function qExplain(q){return Array.isArray(q)?q[1][q[2]]:(q.e||q.efa||q.o[q.c][0])}
+function qId(topic,i){return topic+'_'+i}
+function getMistakes(){try{return JSON.parse(localStorage.getItem('pflegeMistakes')||'{}')}catch(e){return {}}}
+function saveMistakes(m){localStorage.setItem('pflegeMistakes',JSON.stringify(m))}
+function shuffleOptions(q){let a=qOpts(q).map((text,i)=>({text,correct:i===qCorrect(q)}));for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function speakGerman(text){if(!('speechSynthesis' in window)){alert('Die Sprachwiedergabe wird von diesem Browser nicht unterstützt.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='de-DE';u.rate=.85;u.pitch=1;let voices=speechSynthesis.getVoices();let v=voices.find(x=>x.lang==='de-DE')||voices.find(x=>x.lang&&x.lang.startsWith('de'));if(v)u.voice=v;speechSynthesis.speak(u)}
+function audioButtons(question,answer){return `<div class="audio-row"><button class="audio-button" onclick='speakGerman(${JSON.stringify(question)})'>🔊 Frage hören</button><button class="audio-button" onclick='speakGerman(${JSON.stringify(answer)})'>🔊 Antwort hören</button></div>`}
+
+function renderQuestion(){document.body.classList.add('quiz-active');let q=topics[current].questions[index];let opts=shuffleOptions(q);window._currentOptions=opts;$('content').innerHTML=`<div class="quiz-mode"><div class="quiz-top">${exam?'🎯 Prüfung':'🧠 Übung'} · Frage ${index+1} von ${topics[current].questions.length}</div><h3>${qText(q)}</h3>${audioButtons(qText(q),qOpts(q)[qCorrect(q)])}<div>${opts.map((o,i)=>`<button class="option" onclick="answer(${i})">${String.fromCharCode(65+i)}. ${o.text}</button>`).join('')}</div><div id="feedback"></div></div>`}
+function answer(choice){if(answered)return;answered=true;let q=topics[current].questions[index],opts=window._currentOptions||[],ok=!!opts[choice]?.correct;if(ok)score++;let m=getMistakes();let id=qId(current,index);if(!ok)m[id]=(m[id]||0)+1;saveMistakes(m);$('feedback').innerHTML=`<p class="result" style="color:${ok?'#16803c':'#b42318'}">${ok?'✅ Richtig!':'❌ Noch nicht richtig.'}</p><p><b>Richtige Antwort:</b> ${qOpts(q)[qCorrect(q)]}</p><p class="muted">${qExplain(q)}</p>${!ok?`<p class="error-count">❌ Falsch beantwortet: ${m[id]}×</p>`:''}<div class="audio-row"><button class="audio-button" onclick='speakGerman(${JSON.stringify(qOpts(q)[qCorrect(q)])})'>🔊 Antwort hören</button></div><button class="quiz-button" onclick="nextQuestion()">${index+1===topics[current].questions.length?'Ergebnis':'Weiter →'}</button>`}
+function nextQuestion(){if(index+1===topics[current].questions.length){document.body.classList.remove('quiz-active');$('content').innerHTML=`<div class="panel"><h3>🎉 Ergebnis</h3><p class="result">${score} von ${topics[current].questions.length} richtig</p><button onclick="quiz(${exam})">Nochmal</button><button class="secondary" onclick="learn()">Lernübersicht</button></div>`}else{index++;answered=false;renderQuestion()}}
+
+function learn(){let t=topics[current];if(!t.cards.length){$('content').innerHTML=`<div class="panel"><h3>📚 Modul vorbereitet</h3><p>Die Struktur ist vorhanden; Inhalte können später ergänzt werden.</p></div>`;return}$('content').innerHTML=`<div class="panel"><h3>📖 Lernübersicht</h3>${t.cards.map(c=>{let q=Array.isArray(c)?c[0]:c.q,a=Array.isArray(c)?c[1]:c.a,fa=Array.isArray(c)?c[2]:c.afa;return `<article style="margin:18px 0"><div class="tag">Deutsch</div><h3>${q}</h3>${audioButtons(q,a)}<p>${a}</p>${fa?`<div class="tag">فارسی</div><p class="muted" dir="rtl">${fa}</p>`:''}</article>`}).join('')}</div>`}
+function showFlashAnswer(){let c=topics[current].cards[index],q=Array.isArray(c)?c[0]:c.q,a=Array.isArray(c)?c[1]:c.a;$('flashText').innerHTML=`<div><b>${a}</b><hr>${audioButtons(q,a)}</div>`}
+function flashcards(){if(!topics[current].cards.length)return;$('content').innerHTML='';index=0;renderFlash()}
+function renderFlash(){let c=topics[current].cards[index],q=Array.isArray(c)?c[0]:c.q;$('content').innerHTML=`<div class="panel"><div class="muted">Karte ${index+1} von ${topics[current].cards.length}</div><div id="flashText" class="flash">${q}</div><div class="toolbar"><button class="audio-button" onclick='speakGerman(${JSON.stringify(q)})'>🔊 Frage hören</button><button onclick="showFlashAnswer()">Antwort zeigen</button><button class="secondary" onclick="nextFlash()">Nächste →</button></div></div>`}
+function nextFlash(){index=(index+1)%topics[current].cards.length;renderFlash()}
+
+function init(){$('topics').innerHTML=Object.entries(topics).map(([key,t])=>`<div class="card" onclick="openTopic('${key}')">${t.title}<small>${t.cards.length} Lernkarten · ${t.questions.length} Fragen</small></div>`).join('');$('home').querySelector('.toolbar')?.remove();let bar=document.createElement('div');bar.className='home-tools';bar.innerHTML='<button onclick="mixedExam()">🎯 Gesamtprüfung</button><button class="secondary" onclick="showMistakes()">❌ Meine Fehler</button>';$('home').insertBefore(bar,$('topics'))}
+function openTopic(key){current=key;$('home').classList.add('hidden');$('menu').classList.remove('hidden');$('topicTitle').textContent=topics[key].title;learn()}
+function goHome(){document.body.classList.remove('quiz-active');$('menu').classList.add('hidden');$('home').classList.remove('hidden');$('content').innerHTML=''}
+
+function allQuestions(){let a=[];Object.entries(topics).forEach(([k,t])=>t.questions.forEach((q,i)=>a.push({q,k,i,title:t.title})));return a}
+function mixedExam(){let pool=allQuestions().filter(x=>x.q);for(let i=pool.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}window._mixed=pool.slice(0,Math.min(30,pool.length));window._mi=0;window._ms=0;current='';document.body.classList.add('quiz-active');$('home').classList.add('hidden');$('menu').classList.remove('hidden');$('topicTitle').textContent='🎯 Gesamtprüfung';renderMixed()}
+function renderMixed(){let x=window._mixed[window._mi],q=x.q,opts=shuffleOptions(q);window._mixedOpts=opts;$('content').innerHTML=`<div class="quiz-mode"><div class="quiz-top">🎯 Gesamtprüfung · Frage ${window._mi+1} von ${window._mixed.length}</div><h3>${qText(q)}</h3>${audioButtons(qText(q),qOpts(q)[qCorrect(q)])}<div>${opts.map((o,i)=>`<button class="option" onclick="answerMixed(${i})">${String.fromCharCode(65+i)}. ${o.text}</button>`).join('')}</div><div id="feedback"></div></div>`}
+function answerMixed(choice){let x=window._mixed[window._mi],q=x.q,opts=window._mixedOpts,ok=!!opts[choice]?.correct;if(ok)window._ms++;let m=getMistakes(),id=qId(x.k,x.i);if(!ok)m[id]=(m[id]||0)+1;saveMistakes(m);$('feedback').innerHTML=`<p class="result" style="color:${ok?'#16803c':'#b42318'}">${ok?'✅ Richtig!':'❌ Noch nicht richtig.'}</p><p><b>Richtige Antwort:</b> ${qOpts(q)[qCorrect(q)]}</p><p class="muted">${qExplain(q)}</p>${!ok?`<p class="error-count">❌ Falsch beantwortet: ${m[id]}×</p>`:''}<div class="audio-row"><button class="audio-button" onclick='speakGerman(${JSON.stringify(qOpts(q)[qCorrect(q)])})'>🔊 Antwort hören</button></div><button onclick="nextMixed()">${window._mi+1===window._mixed.length?'Ergebnis':'Weiter →'}</button>`}
+function nextMixed(){if(window._mi+1===window._mixed.length){document.body.classList.remove('quiz-active');$('content').innerHTML=`<div class="panel"><h3>🎉 Ergebnis</h3><p class="result">${window._ms} von ${window._mixed.length} richtig</p><button onclick="goHome()">Startseite</button></div>`}else{window._mi++;renderMixed()}}
+function showMistakes(){let m=getMistakes(),qs=allQuestions().filter(x=>m[qId(x.k,x.i)]);$('home').classList.add('hidden');$('menu').classList.remove('hidden');document.body.classList.add('quiz-active');$('topicTitle').textContent='❌ Meine Fehler';if(!qs.length){$('content').innerHTML='<div class="panel"><h3>🎉 Noch keine Fehler gespeichert</h3><p class="muted">Beantworte zuerst einige Fragen falsch – dann erscheinen sie hier zum Wiederholen.</p></div>';return}window._mixed=qs.sort((a,b)=>(m[qId(b.k,b.i)]||0)-(m[qId(a.k,a.i)]||0));window._mi=0;window._ms=0;renderMixed()}
 
 init();
 
 </script>
-
 </body>
-
 </html>
